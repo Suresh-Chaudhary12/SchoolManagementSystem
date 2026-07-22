@@ -11,6 +11,7 @@ class Student extends Model
         'admission_no',
         'guardian_name',
         'gender',
+        'address',
         'dob',
         'guardian_contact',
         'status',
