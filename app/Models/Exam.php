@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Exam extends Model
+{
+    protected $fillable = [
+        'exam_name',
+        'section_id',
+        'academic_year_id',
+        'start_date',
+        'end_date',
+    ];
+
+
+    public function section()
+    {
+        return $this->belongsTo(Section::class);
+    }
+
+    public function academicYear()
+    {
+        return $this->belongsTo(AcademicYear::class);
+    }
+
+    public function examSubjects()
+    {
+        return $this->hasMany(ExamSubject::class);
+    }
+}

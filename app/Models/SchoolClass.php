@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class SchoolClass extends Model
+{
+    protected $fillable = [
+        'name',
+        'teacher_id',
+    ];
+
+    public function classTeacher()
+    {
+        return $this->belongsTo(Teacher::class, 'teacher_id');
+    }
+    public function classSubjects()
+    {
+        return $this->hasMany(ClassSubject::class);
+    }
+
+    public function sections()
+    {
+        return $this->hasMany(Section::class);
+    }
+
+    public function subjects()
+    {
+        return $this->belongsToMany(Subject::class, 'class_subject', 'class_id', 'subject_id');
+    }
+}
