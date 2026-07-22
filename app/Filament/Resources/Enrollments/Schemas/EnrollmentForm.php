@@ -12,17 +12,33 @@ class EnrollmentForm
     {
         return $schema
             ->components([
-                TextInput::make('student_id')
+                Select::make('student_id')
+                    ->relationship('student', 'id')
                     ->required()
-                    ->numeric(),
-                TextInput::make('section_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('academic_year_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('roll_no')
+                    ->searchable()
+                    ->preload(),
+                Select::make('school_class_id')
+                    ->relationship('schoolClass', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
+
+                Select::make('section_id')
+                    ->relationship('section', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
+
+                TextInput::make('roll_no')
+                    ->required()
+                    ->numeric(),
+
+                Select::make('academic_year_id')
+                    ->relationship('academicYear', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
+
                 Select::make('status')
                     ->options(['active' => 'Active', 'transferred' => 'Transferred', 'completed' => 'Completed'])
                     ->default('active')

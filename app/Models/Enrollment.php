@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\SchoolClass;
 use Illuminate\Database\Eloquent\Model;
 
 class Enrollment extends Model
@@ -34,4 +35,9 @@ class Enrollment extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    public function schoolClass()
+{
+    return $this->belongsTo(SchoolClass::class);
+}
 }

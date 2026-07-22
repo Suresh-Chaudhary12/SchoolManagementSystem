@@ -14,7 +14,10 @@ class AcademicYearForm
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->required(),
+                    ->label('Academic Year')
+                    ->placeholder('2026/2027')
+                    ->required()
+                    ->unique(ignoreRecord: true),
                 DatePicker::make('start_date')
                     ->required(),
                 DatePicker::make('end_date')

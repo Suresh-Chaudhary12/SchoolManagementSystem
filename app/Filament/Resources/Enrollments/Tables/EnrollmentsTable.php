@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Enrollments\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -14,19 +15,40 @@ class EnrollmentsTable
     {
         return $table
             ->columns([
-                TextColumn::make('student_id')
-                    ->numeric()
+                TextColumn::make('student.user.name')
+                    ->label('Student')
+                    ->searchable()
                     ->sortable(),
-                TextColumn::make('section_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('academic_year_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('roll_no')
+
+                TextColumn::make('student.admission_no')
+                    ->label('Admission No')
                     ->searchable(),
-                TextColumn::make('status')
+
+                TextColumn::make('schoolClass.name')
+                    ->label('Class')
                     ->badge(),
+
+                TextColumn::make('section.name')
+                    ->label('Section')
+                    ->badge(),
+
+                TextColumn::make('roll_no')
+                    ->label('Roll No')
+                    ->sortable(),
+
+                TextColumn::make('academicYear.name')
+                    ->label('Academic Year')
+                    ->badge()
+                    ,
+
+                TextColumn::make('status')
+                    ->badge()
+                    ->colors([
+                        'success' => 'Active',
+                        'warning' => 'Transferred',
+                        'danger' => 'Dropped',
+                        'info' => 'Graduated',
+                    ]),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -41,6 +63,7 @@ class EnrollmentsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                  DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
