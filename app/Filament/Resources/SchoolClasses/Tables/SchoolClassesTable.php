@@ -15,10 +15,25 @@ class SchoolClassesTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('teacher_id')
-                    ->numeric()
+                    ->label('Class')
+                    ->searchable()
                     ->sortable(),
+
+                TextColumn::make('classTeacher.user.name')
+                    ->label('Class Teacher')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('sections_count')
+                    ->label('Sections')
+                    ->counts('sections')
+                    ->badge(),
+
+                TextColumn::make('enrollments_count')
+                    ->label('Students')
+                    ->counts('enrollments')
+                    ->badge(),
+
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -27,6 +27,10 @@ class SchoolClass extends Model
 
     public function subjects()
     {
-        return $this->belongsToMany(Subject::class, 'class_subject', 'class_id', 'subject_id');
+        return $this->belongsToMany(Subject::class, 'class_subjects', 'class_id', 'subject_id');
     }
+    public function enrollments()
+{
+    return $this->hasMany(Enrollment::class);
+}
 }
