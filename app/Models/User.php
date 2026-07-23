@@ -65,13 +65,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Notice::class, 'posted_by');
     }
-   public function canAccessPanel(Panel $panel): bool
+    public function canAccessPanel(Panel $panel): bool
     {
-        return match ($panel->getId()) {
-            'admin' => $this->role === 'admin',
-            'teacher' => $this->role === 'teacher',
-            'student' => $this->role === 'student',
-            default => false,
-        };
+        return $this->role === 'admin';
     }
+
 }

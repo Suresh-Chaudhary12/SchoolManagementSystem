@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -13,17 +13,13 @@ use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
-    /**
-     * Show Register Form
-     */
+   
     public function showRegisterForm()
     {
         return view('auth.register');
     }
 
-    /**
-     * Student Registration
-     */
+
     public function register(Request $request)
     {
         $request->validate([
@@ -39,20 +35,15 @@ class AuthController extends Controller
                     ->numbers()
                     ->symbols(),
             ],
-
-
-
         ]);
 
         DB::transaction(function () use ($request, &$user) {
-
 
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'role' => 'student',
-               
             ]);
 
             Student::create([
@@ -63,21 +54,17 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/student')
+        return redirect()->route('student.dashboard')
             ->with('success', 'Registration successful.');
     }
 
-    /**
-     * Show Login Form
-     */
+
     public function showLoginForm()
     {
         return view('auth.login');
     }
 
-    /**
-     * Login
-     */
+//    login
     public function login(Request $request)
     {
         $request->validate([
@@ -101,21 +88,39 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
-        return match ($user->role) {
+        // Admin frontend login not allowed
+        if ($user->role === 'admin') {
 
-            'admin' => redirect('/admin'),
+            Auth::logout();
 
-            'teacher' => redirect('/teacher'),
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
-            'student' => redirect('/student'),
+            return back()
+                ->withErrors([
+                    'email' => 'Admin must login from the Admin Panel.',
+                ]);
+        }
 
-            default => redirect('/login'),
-        };
+        // Teacher Login
+        if ($user->role === 'teacher') {
+            return redirect()->route('teacher.dashboard');
+        }
+
+        // Student Login
+        if ($user->role === 'student') {
+            return redirect()->route('student.dashboard');
+        }
+
+        // Unknown Role
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
-
-    /**
-     * Logout
-     */
+// logout
     public function logout(Request $request)
     {
         Auth::logout();

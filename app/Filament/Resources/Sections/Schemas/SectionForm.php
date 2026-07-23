@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Sections\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -11,10 +12,15 @@ class SectionForm
     {
         return $schema
             ->components([
-                TextInput::make('school_class_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('name')
+                Select::make('school_class_id')
+                    ->label('Class')
+                    ->relationship('schoolClass', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
+               TextInput::make('name')
+                    ->label('Section')
+                    ->placeholder('A')
                     ->required(),
             ]);
     }

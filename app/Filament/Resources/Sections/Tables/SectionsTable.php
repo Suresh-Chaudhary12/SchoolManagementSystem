@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Sections\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -14,11 +15,25 @@ class SectionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('school_class_id')
-                    ->numeric()
+                TextColumn::make('schoolClass.name')
+                    ->label('Class')
+                    ->badge()
+                    ->searchable()
                     ->sortable(),
+
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->label('Section')
+                    ->badge()
+                    ->searchable()
+                    ->sortable(),
+                    TextColumn::make('enrollments_count')
+                    ->label('Students')
+                    ->counts('enrollments')
+                    ->badge(),
+                     TextColumn::make('exams_count')
+                    ->label('Exams')
+                    ->counts('exams')
+                    ->badge(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -33,6 +48,7 @@ class SectionsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
