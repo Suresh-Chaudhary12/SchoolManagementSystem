@@ -26,6 +26,23 @@
                 <form method="POST" action="{{ route('login') }}" class="space-y-6">
                     @csrf
 
+                   <div>
+    <label for="role" class="block text-sm font-medium text-gray-700 mb-1">
+        Login As
+    </label>
+
+    <select
+        id="role"
+        name="role"
+        required
+        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+    >
+        <option value="">Select Role</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+    </select>
+</div>
+
                     <div>
                         <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
                         <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
@@ -55,7 +72,7 @@
                     <p class="text-center text-sm text-gray-600">
                         Don't have an account?
                         <a href="{{ route('register') }}" class="font-medium text-blue-600 hover:text-blue-500 hover:underline">
-                            Create one here
+                            Register as Student
                         </a>
                     </p>
                 </form>
