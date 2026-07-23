@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Exams\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -15,13 +16,22 @@ class ExamsTable
         return $table
             ->columns([
                 TextColumn::make('exam_name')
-                    ->searchable(),
-                TextColumn::make('section_id')
-                    ->numeric()
+                    ->label('Exam Name')
+                    ->searchable()
                     ->sortable(),
-                TextColumn::make('academic_year_id')
-                    ->numeric()
+                TextColumn::make('academicYear.name')
+                    ->label('Academic Year')
                     ->sortable(),
+                TextColumn::make('section.schoolClass.name')
+                    ->label('Class')
+                    ->sortable(),
+                TextColumn::make('section.name')
+                    ->label('Section')
+                    ->sortable(),
+                TextColumn::make('exam_subjects_count')
+                    ->label('Subjects')
+                    ->counts('examSubjects'),
+
                 TextColumn::make('start_date')
                     ->date()
                     ->sortable(),
@@ -42,6 +52,7 @@ class ExamsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

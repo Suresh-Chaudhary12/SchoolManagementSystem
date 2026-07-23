@@ -24,7 +24,7 @@ class EnrollmentsTable
                     ->label('Admission No')
                     ->searchable(),
 
-                TextColumn::make('schoolClass.name')
+                TextColumn::make('section.schoolClass.name')
                     ->label('Class')
                     ->badge(),
 

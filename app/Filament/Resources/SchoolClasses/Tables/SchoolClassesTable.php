@@ -29,10 +29,6 @@ class SchoolClassesTable
                     ->counts('sections')
                     ->badge(),
 
-                TextColumn::make('enrollments_count')
-                    ->label('Students')
-                    ->counts('enrollments')
-                    ->badge(),
 
                 TextColumn::make('created_at')
                     ->dateTime()

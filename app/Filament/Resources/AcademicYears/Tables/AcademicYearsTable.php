@@ -41,14 +41,11 @@ class AcademicYearsTable
                     ->counts('exams')
                      ->badge(),
 
-                TextColumn::make('fees_count')
-                    ->label('Fees')
-                    ->counts('fees')
-                    ->badge(),
+                
 
                 IconColumn::make('is_active')
                     ->boolean(),
-                    
+
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

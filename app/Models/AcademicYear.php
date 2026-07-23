@@ -22,8 +22,5 @@ class AcademicYear extends Model
         return $this->hasMany(Exam::class);
     }
 
-    public function fees()
-    {
-        return $this->hasMany(Fee::class);
-    }
+    
 }

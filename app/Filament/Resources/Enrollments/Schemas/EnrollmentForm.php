@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Enrollments\Schemas;
 
+use App\Models\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -17,16 +18,18 @@ class EnrollmentForm
                     ->required()
                     ->searchable()
                     ->preload(),
-                Select::make('school_class_id')
-                    ->relationship('schoolClass', 'name')
-                    ->searchable()
-                    ->preload()
-                    ->required(),
+
 
                 Select::make('section_id')
-                    ->relationship('section', 'name')
+                    ->label('Class / Section')
+                    ->options(
+                        Section::with('schoolClass')
+                            ->get()
+                            ->mapWithKeys(fn($section) => [
+                                $section->id => $section->schoolClass->name . ' - ' . $section->name,
+                            ])
+                    )
                     ->searchable()
-                    ->preload()
                     ->required(),
 
                 TextInput::make('roll_no')
