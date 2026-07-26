@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('enrollments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->unique()->constrained('students')->cascadeOnDelete();
+            $table->foreignId('student_id')->constrained('students')->cascadeOnDelete();
             $table->foreignId('section_id')->constrained('sections')->cascadeOnDelete();
-            $table->foreignId('academic_year_id')->unique()->constrained('academic_years')->cascadeOnDelete();
+            $table->foreignId('academic_year_id')->constrained('academic_years')->cascadeOnDelete();
             $table->string('roll_no');
             $table->enum('status', ['active', 'transferred', 'completed'])->default('active');
+            $table->unique(['student_id', 'academic_year_id']);
             $table->timestamps();
         });
     }

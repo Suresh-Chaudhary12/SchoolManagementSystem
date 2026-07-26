@@ -13,12 +13,19 @@ class EnrollmentForm
     {
         return $schema
             ->components([
-                Select::make('student_id')
-                    ->relationship('student', 'id')
-                    ->required()
-                    ->searchable()
-                    ->preload(),
 
+
+                Select::make('student_id')
+                    ->relationship(
+                        name: 'student',
+                        modifyQueryUsing: fn($query) => $query->with('user'),
+                    )
+                    ->getOptionLabelFromRecordUsing(
+                        fn($record) => $record->user?->name
+                    )
+                    ->searchable()
+                    ->preload()
+                    ->required(),
 
                 Select::make('section_id')
                     ->label('Class / Section')

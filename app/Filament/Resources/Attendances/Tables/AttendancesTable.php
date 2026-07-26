@@ -23,10 +23,10 @@ class AttendancesTable
                     ->label('Roll NO')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('Subject.subject_name')
-                    ->label('Subject')
-                    ->searchable()
-                    ->sortable(),
+                // TextColumn::make('Subject.subject_name')
+                //     ->label('Subject')
+                //     ->searchable()
+                //     ->sortable(),
                 TextColumn::make('teacher.user.name')
                     ->label('Teacher')
                     ->searchable()

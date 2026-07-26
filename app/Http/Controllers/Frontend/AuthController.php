@@ -27,14 +27,7 @@ class AuthController extends Controller
 
             'email' => 'required|email|max:255|unique:users,email',
 
-            'password' => [
-                'required',
-                'confirmed',
-                Password::min(8)
-                    ->mixedCase()
-                    ->numbers()
-                    ->symbols(),
-            ],
+
 
 
             'gender' => ['required', 'in:male,female,other'],
@@ -62,7 +55,7 @@ class AuthController extends Controller
                 'address' => $request->address,
                 'guardian_name' => $request->guardian_name,
                 'guardian_contact' => $request->guardian_contact,
-            
+
             ]);
         });
 

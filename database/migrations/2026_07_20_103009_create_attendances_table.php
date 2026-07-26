@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
             $table->foreignId('enrollment_id')->constrained('enrollments')->cascadeOnDelete();
-            $table->foreignId('subject_id')->constrained('subjects')->cascadeOnDelete();
+
             $table->foreignId('teacher_id')->constrained('teachers')->cascadeOnDelete();
             $table->date('date');
             $table->enum('status', ['present', 'absent', 'late']);
