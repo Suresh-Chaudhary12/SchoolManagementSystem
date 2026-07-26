@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -19,7 +20,10 @@ class AcademicYearsTable
                 TextColumn::make('name')
                     ->label('Academic Year')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->weight(FontWeight::Bold)
+                    ->icon('heroicon-o-calendar-days'),
+
 
                 TextColumn::make('start_date')
                     ->label('Start Date')
@@ -39,10 +43,8 @@ class AcademicYearsTable
                 TextColumn::make('exams_count')
                     ->label('Exams')
                     ->counts('exams')
-                     ->badge(),
-
-                
-
+                    ->badge(),
+                   
                 IconColumn::make('is_active')
                     ->boolean(),
 

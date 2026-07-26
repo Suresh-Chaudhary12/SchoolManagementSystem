@@ -13,7 +13,7 @@ use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
-   
+
     public function showRegisterForm()
     {
         return view('auth.register');
@@ -35,6 +35,15 @@ class AuthController extends Controller
                     ->numbers()
                     ->symbols(),
             ],
+
+
+            'gender' => ['required', 'in:male,female,other'],
+            'dob' => ['required', 'date', 'before:today'],
+            'address' => ['required', 'string', 'max:255'],
+            'guardian_name' => ['required', 'string', 'max:255'],
+            'guardian_contact' => ['required', 'string', 'max:255'],
+
+            'terms' => ['required', 'accepted'],
         ]);
 
         DB::transaction(function () use ($request, &$user) {
@@ -48,7 +57,12 @@ class AuthController extends Controller
 
             Student::create([
                 'user_id' => $user->id,
-                'status' => 'active',
+                'gender' => $request->gender,
+                'dob' => $request->dob,
+                'address' => $request->address,
+                'guardian_name' => $request->guardian_name,
+                'guardian_contact' => $request->guardian_contact,
+            
             ]);
         });
 

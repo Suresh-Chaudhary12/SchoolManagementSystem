@@ -4,13 +4,13 @@ namespace App\Filament\Resources\Attendances\Schemas;
 
 use App\Models\Section;
 use App\Models\Teacher;
+use App\Models\Enrollment;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use App\Models\Enrollment;
 
 class AttendanceForm
 {
@@ -30,6 +30,10 @@ class AttendanceForm
                     )
                     ->live()
                     ->afterStateUpdated(function ($state, callable $set) {
+                        if (!$state) {
+                            $set('attendance', []);
+                            return;
+                        }
 
                         $students = Enrollment::with('student.user')
                             ->where('section_id', $state)
@@ -67,30 +71,27 @@ class AttendanceForm
                     ->required(),
 
                 Repeater::make('attendance')
-    ->label('Students')
-    ->schema([
-
-        Hidden::make('enrollment_id'),
-
-        TextInput::make('student')
-            ->label('Student')
-            ->disabled(),
-
-        Select::make('status')
-            ->options([
-                'present' => 'Present',
-                'absent' => 'Absent',
-                'late' => 'Late',
-            ])
-            ->default('present')
-            ->required(),
-
-    ])
-    ->columns(2)
-    ->addable(false)
-    ->deletable(false)
-    ->reorderable(false)
-    ->default([]);
+                    ->label('Students')
+                    ->schema([
+                        Hidden::make('enrollment_id'),
+                        TextInput::make('student')
+                            ->label('Student')
+                            ->disabled()
+                            ->dehydrated(false),
+                        Select::make('status')
+                            ->options([
+                                'present' => 'Present',
+                                'absent' => 'Absent',
+                                'late' => 'Late',
+                            ])
+                            ->default('present')
+                            ->required(),
+                    ])
+                    ->columns(2)
+                    ->addable(false)
+                    ->deletable(false)
+                    ->reorderable(false)
+                    ->default([]),
             ]);
     }
 }
