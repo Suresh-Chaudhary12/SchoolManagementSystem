@@ -28,7 +28,7 @@
 
             {{-- Navigation Links (Desktop) --}}
             <div class="hidden md:flex items-center gap-1 lg:gap-2">
-                <a href="#"
+                <a href="{{ route('home') }}"
                     class="nav-link px-4 py-2 text-sm font-medium text-slate-600 hover:text-indigo-600 rounded-lg transition-all duration-200 active-link">
                     Home
                 </a>
