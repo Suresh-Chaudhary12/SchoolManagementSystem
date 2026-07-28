@@ -14,6 +14,7 @@ class EnrollmentsTable
     {
         return $table
             ->columns([
+<<<<<<< HEAD:app/Filament/Admin/Resources/Enrollments/Tables/EnrollmentsTable.php
                 TextColumn::make('student_id')
                     ->numeric()
                     ->sortable(),
@@ -24,6 +25,28 @@ class EnrollmentsTable
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('roll_no')
+=======
+                TextColumn::make('examSubject.subject.subject_name')
+                    ->label('Subject')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('student.user.name')
+                    ->label('Student')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('mark_obtained')
+                    ->label('Marks')
+                    ->numeric()
+                    ->sortable(),
+
+                TextColumn::make('grade')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('remarks')
+                    ->sortable()
+>>>>>>> 79ef815677839bfad173e796ec78faf9461ff4cd:app/Filament/Resources/Results/Tables/ResultsTable.php
                     ->searchable(),
                 TextColumn::make('status')
                     ->badge(),
@@ -41,6 +64,7 @@ class EnrollmentsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteBulkAction::make(),   
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

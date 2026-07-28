@@ -11,6 +11,7 @@ class Result extends Model
         'student_id',
         'mark_obtained',
         'grade',
+        'remarks',
     ];
 
     public function examSubject()
