@@ -21,5 +21,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 //     return view('welcome');
 // });
 Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/about', [PageController::class, 'about'])->name('about');
 
 Route::get('/student/dashboard', [StudentController::class, 'dashboard'])->name('student.dashboard');

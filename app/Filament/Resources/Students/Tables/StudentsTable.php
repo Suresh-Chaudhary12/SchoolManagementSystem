@@ -18,14 +18,15 @@ class StudentsTable
                 TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
-                    TextColumn::make('user.name')
+                TextColumn::make('user.name')
                     ->label('Student Name')
                     ->searchable(),
-                    TextColumn::make('user.email')
+                TextColumn::make('user.email')
                     ->label('Email')
                     ->searchable(),
-                    ImageColumn::make('user.profile_photo')
+                ImageColumn::make('user.profile_photo')
                     ->label('Photo')
+                    ->disk('public')
                     ->circular(),
                 TextColumn::make('admission_no')
                     ->searchable(),

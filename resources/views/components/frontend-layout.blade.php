@@ -12,11 +12,12 @@
 
 </head>
 <body>
-    
+
     <x-frontend-header/>
     <main>
         {{$slot}}
     </main>
+    <x-frontend-footer/>
 
 </body>
 </html>
