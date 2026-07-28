@@ -27,9 +27,6 @@ class AuthController extends Controller
 
             'email' => 'required|email|max:255|unique:users,email',
 
-
-
-
             'gender' => ['required', 'in:male,female,other'],
             'dob' => ['required', 'date', 'before:today'],
             'address' => ['required', 'string', 'max:255'],
@@ -61,7 +58,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('student.dashboard')
+        return redirect()->route('student.home')
             ->with('success', 'Registration successful.');
     }
 

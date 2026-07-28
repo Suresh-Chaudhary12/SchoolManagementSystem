@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class AttendancesTable
@@ -14,44 +15,55 @@ class AttendancesTable
     {
         return $table
             ->columns([
-                TextColumn::make('enrollment.student.user.name')
-                    ->label('Student Name')
-                    ->searchable()
-                    ->sortable(),
+               TextColumn::make('enrollment.section.schoolClass.name')
+                ->label('Class')
+                ->sortable()
+                ->searchable(),
 
-                TextColumn::make('enrollment.roll_no')
-                    ->label('Roll NO')
-                    ->searchable()
-                    ->sortable(),
-                // TextColumn::make('Subject.subject_name')
-                //     ->label('Subject')
-                //     ->searchable()
-                //     ->sortable(),
-                TextColumn::make('teacher.user.name')
-                    ->label('Teacher')
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('date')
-                    ->date()
-                    ->sortable(),
-                TextColumn::make('status')
-                    ->badge()
-                    ->colors([
-                        'success' => 'Present',
-                        'danger' => 'Absent',
-                        'warning' => 'Late',
-                    ]),
+            TextColumn::make('enrollment.section.name')
+                ->label('Section')
+                ->sortable()
+                ->searchable(),
+
+            TextColumn::make('enrollment.student.user.name')
+                ->label('Student')
+                ->searchable(),
+
+            TextColumn::make('enrollment.roll_no')
+                ->label('Roll No'),
+
+            TextColumn::make('teacher.user.name')
+                ->label('Teacher'),
+
+            TextColumn::make('date')
+                ->date('d M Y')
+                ->sortable(),
+
+            TextColumn::make('status')
+                ->badge()
+                ->colors([
+                    'success' => 'present',
+                    'danger' => 'absent',
+                    'warning' => 'late',
+                ]),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->dateTime('d M Y H:i:s')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->dateTime('d M Y H:i:s')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('class')
+        ->relationship('enrollment.section.schoolClass', 'name'),
+
+    SelectFilter::make('section')
+        ->relationship('enrollment.section', 'name'),
+
+    SelectFilter::make('teacher')
+        ->relationship('teacher.user', 'name'),
             ])
             ->recordActions([
                 EditAction::make(),

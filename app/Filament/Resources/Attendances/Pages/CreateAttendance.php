@@ -19,7 +19,7 @@ class CreateAttendance extends CreateRecord
             $attendance = Attendance::create([
                 'enrollment_id' => $row['enrollment_id'],
                 'teacher_id' => $data['teacher_id'],
-                 'subject_id'    => $data['subject_id'],
+                //  'subject_id'    => $data['subject_id'],
                 'date' => $data['date'],
                 'status' => $row['status'],
             ]);

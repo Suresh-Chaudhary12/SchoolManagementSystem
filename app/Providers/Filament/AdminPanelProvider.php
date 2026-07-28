@@ -31,9 +31,18 @@ class AdminPanelProvider extends PanelProvider
             ->registration()
 
             ->passwordReset()
+            ->profile()
+             ->navigationGroups([
+            '📚 Academic',
+            '👨‍🏫 Staff',
+            '📝 Examination',
+            '💰 Finance',
+            '⚙ Settings',
+        ])
             ->colors([
                 'primary' => Color::Amber,
             ])
+
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

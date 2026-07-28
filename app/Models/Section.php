@@ -25,4 +25,6 @@ class Section extends Model
     {
         return $this->hasMany(Exam::class);
     }
+
+   
 }
