@@ -32,8 +32,10 @@ class AdminPanelProvider extends PanelProvider
 
             ->passwordReset()
             ->profile()
+            ->brandName('School Management System')
              ->navigationGroups([
             '📚 Academic',
+            '📚 Attendance',
             '👨‍🏫 Staff',
             '📝 Examination',
             '💰 Finance',

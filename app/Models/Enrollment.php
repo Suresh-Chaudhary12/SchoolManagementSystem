@@ -31,13 +31,10 @@ class Enrollment extends Model
         return $this->belongsTo(AcademicYear::class);
     }
 
-    public function attendances()
+    public function studentAttendances()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->hasMany(StudentAttendance::class);
     }
 
-    public function schoolClass()
-{
-    return $this->belongsTo(SchoolClass::class);
-}
+  
 }
