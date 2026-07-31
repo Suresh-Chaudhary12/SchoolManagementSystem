@@ -41,21 +41,5 @@ class Student extends Model
     }
 
 
-      protected static function booted()
-    {
-        static::creating(function ($student) {
-
-            if (empty($student->admission_no)) {
-
-                $lastStudent = Student::latest('id')->first();
-
-                $nextNumber = $lastStudent
-                    ? ((int) substr($lastStudent->admission_no, -4)) + 1
-                    : 1;
-
-                $student->admission_no =
-                    'ADM-' . date('Y') . '-' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
-            }
-        });
-    }
+    
 }

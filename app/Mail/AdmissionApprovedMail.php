@@ -3,9 +3,7 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -14,18 +12,20 @@ class AdmissionApprovedMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public string $studentName;
-    public string $studentEmail;
-    public string $studentPassword;
+    public $name;
+    public $email;
+    public $password;
+    public $loginUrl;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(string $studentName, string $studentEmail, string $studentPassword)
+    public function __construct($name, $email, $password)
     {
-        $this->studentName = $studentName;
-        $this->studentEmail = $studentEmail;
-        $this->studentPassword = $studentPassword;
+        $this->name = $name;
+        $this->email = $email;
+        $this->password = $password;
+        $this->loginUrl = route('login');
     }
 
     /**
@@ -34,7 +34,7 @@ class AdmissionApprovedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Admission has been Approved',
+            subject: '🎓 Congratulations! Your Admission Has Been Approved',
         );
     }
 
@@ -44,14 +44,18 @@ class AdmissionApprovedMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.admission-approved',
+            view: 'emails.admission-approved', // Your email view
+            with: [
+                'name' => $this->name,
+                'email' => $this->email,
+                'password' => $this->password,
+                'loginUrl' => $this->loginUrl,
+            ],
         );
     }
 
     /**
      * Get the attachments for the message.
-     *
-     * @return array<int, Attachment>
      */
     public function attachments(): array
     {
