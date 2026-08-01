@@ -40,6 +40,10 @@ class Student extends Model
         return $this->hasMany(Fee::class);
     }
 
-
-    
+    protected static function booted(): void
+    {
+        static::deleting(function ($student) {
+            $student->user?->delete();
+        });
+    }
 }

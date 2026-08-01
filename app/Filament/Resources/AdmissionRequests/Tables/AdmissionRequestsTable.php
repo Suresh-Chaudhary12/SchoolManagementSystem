@@ -22,7 +22,7 @@ class AdmissionRequestsTable
     /**
      * Private helper method to approve a single admission request
      */
-     private static function approveAdmission($record): array
+    private static function approveAdmission($record): array
     {
         $plainPassword = null;
 
@@ -34,15 +34,15 @@ class AdmissionRequestsTable
                 }
 
                 // Generate random password
-                $plainPassword = Str::password(8);
+                $plainPassword = 'STD' . rand(1000, 9999);
 
-           
+
 
                 // Create User account - MAKE SURE PASSWORD IS HASHED
                 $user = User::create([
                     'name' => $record->name,
                     'email' => $record->email,
-                    'password' => Hash::make($plainPassword), // MUST BE HASHED
+                    'password' =>  $plainPassword,
                     'role' => 'student',
                 ]);
 
@@ -63,28 +63,24 @@ class AdmissionRequestsTable
                     'status' => 'active',
                 ]);
 
-                // Update admission request status
-                $record->update([
-                    'status' => 'approved',
-                    'remarks' => 'Temporary password sent on ' . now()->format('Y-m-d H:i:s'),
-                ]);
+                // Delete admission request after successful approval
+                $record->delete();
             });
 
 
-                Mail::to($record->email)->send(
-                    new AdmissionApprovedMail(
-                        $record->name,
-                        $record->email,
-                        $plainPassword
-                    )
-                );
+            Mail::to($record->email)->send(
+                new AdmissionApprovedMail(
+                    $record->name,
+                    $record->email,
+                    $plainPassword
+                )
+            );
 
 
             return [
                 'success' => true,
                 'message' => 'Admission approved successfully. Student account created. Temporary password: ' . $plainPassword,
             ];
-
         } catch (\Exception $e) {
 
             return [
@@ -182,7 +178,7 @@ class AdmissionRequestsTable
                     ->label('Approve')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
-                    ->visible(fn ($record) => $record->status === 'pending')
+                    ->visible(fn($record) => $record->status === 'pending')
                     ->requiresConfirmation()
                     ->modalHeading('Approve Admission Request')
                     ->modalSubheading('Are you sure you want to approve this admission request? A student account will be created and login credentials will be sent via email.')
@@ -210,7 +206,7 @@ class AdmissionRequestsTable
                     ->label('Reject')
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
-                    ->visible(fn ($record) => $record->status === 'pending')
+                    ->visible(fn($record) => $record->status === 'pending')
                     ->requiresConfirmation()
                     ->modalHeading('Reject Admission Request')
                     ->modalSubheading('Are you sure you want to reject this admission request?')
@@ -237,7 +233,6 @@ class AdmissionRequestsTable
                                 ->body('The admission request has been rejected.')
                                 ->warning()
                                 ->send();
-
                         } catch (\Exception $e) {
                             Notification::make()
                                 ->title('Error ❌')
@@ -247,16 +242,16 @@ class AdmissionRequestsTable
                         }
                     }),
 
-                // View Action
-                Action::make('view')
-                    ->label('View Details')
-                    ->icon('heroicon-o-eye')
-                    ->color('primary')
-                    ->modalHeading('Admission Request Details')
-                    ->modalContent(function ($record) {
-                        return view('filament.modals.view-admission-request', ['record' => $record]);
-                    })
-                    ->modalSubmitAction(false),
+                // // View Action
+                // Action::make('view')
+                //     ->label('View Details')
+                //     ->icon('heroicon-o-eye')
+                //     ->color('primary')
+                //     ->modalHeading('Admission Request Details')
+                //     ->modalContent(function ($record) {
+                //         return view('filament.modals.view-admission-request', ['record' => $record]);
+                //     })
+                //     ->modalSubmitAction(false),
 
                 // Edit Action
                 EditAction::make()

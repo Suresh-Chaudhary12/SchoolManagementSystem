@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Notices\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -15,19 +16,31 @@ class NoticesTable
         return $table
             ->columns([
                 TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('posted_by')
-                    ->numeric()
+                    ->searchable()
                     ->sortable(),
+
+                TextColumn::make('postedBy.name')
+                    ->label('Posted By')
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('posted_date')
-                    ->date()
+                    ->label('Posted Date')
+                    ->date('d M Y')
                     ->sortable(),
+
+                TextColumn::make('description')
+                    ->limit(50)
+                    ->tooltip(fn ($record) => $record->description)
+                    ->wrap(),
+
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->dateTime('d M Y h:i A')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->dateTime('d M Y h:i A')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -36,6 +49,7 @@ class NoticesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -1,133 +1,185 @@
-
-    <div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mx-auto">
-            <!-- Main Card -->
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+<div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, Helvetica, sans-serif; background: #f3f4f6;">
+    <!-- Main Card -->
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <tr>
+            <td style="padding: 0;">
                 <!-- Header Section -->
-                <div class="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-10 sm:px-10 text-center">
-                    <div class="text-5xl mb-3">🎓</div>
-                    <h1 class="text-3xl font-bold text-white sm:text-4xl">
-                        Admission Approved!
-                    </h1>
-                    <p class="text-indigo-100 mt-2 text-sm sm:text-base">
-                        Your journey begins here
-                    </p>
-                </div>
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding: 30px 20px; text-align: center;">
+                    <tr>
+                        <td style="text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 10px;">🎓</div>
+                            <h1 style="color: #ffffff; font-size: 28px; font-weight: bold; margin: 0 0 6px 0; letter-spacing: -0.5px;">
+                                Admission Approved!
+                            </h1>
+                            <p style="color: #c7d2fe; font-size: 15px; margin: 0;">Your journey begins here</p>
+                        </td>
+                    </tr>
+                </table>
 
                 <!-- Content Section -->
-                <div class="px-6 py-8 sm:px-10 sm:py-10">
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" style="padding: 30px 20px;">
                     <!-- Greeting -->
-                    <div class="mb-6">
-                        <h2 class="text-2xl font-semibold text-gray-800">
-                            Hello <span class="text-indigo-600">{{ $name }}</span> 👋
-                        </h2>
-                    </div>
+                    <tr>
+                        <td style="padding-bottom: 20px;">
+                            <h2 style="font-size: 24px; font-weight: 600; color: #1f2937; margin: 0;">
+                                Hello <span style="color: #4f46e5;">{{ $name }}</span> 👋
+                            </h2>
+                        </td>
+                    </tr>
 
                     <!-- Message -->
-                    <div class="space-y-4 text-gray-600 text-base leading-relaxed">
-                        <p>
-                            We are thrilled to inform you that your admission has been
-                            <strong class="text-green-600">approved</strong>!
-                            Welcome to our academic community. We believe you'll have a great
-                            learning experience with us.
-                        </p>
-                        <p>
-                            To get started, please find your login credentials below:
-                        </p>
-                    </div>
+                    <tr>
+                        <td style="padding-bottom: 20px;">
+                            <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                                <tr>
+                                    <td style="color: #4b5563; font-size: 15px; line-height: 1.7;">
+                                        <p style="margin: 0 0 12px 0;">
+                                            We are thrilled to inform you that your admission has been
+                                            <strong style="color: #16a34a;">approved</strong>!
+                                            Welcome to our academic community. We believe you'll have a great
+                                            learning experience with us.
+                                        </p>
+                                        <p style="margin: 0;">
+                                            To get started, please find your login credentials below:
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
                     <!-- Credentials Box -->
-                    <div class="mt-6 bg-gray-50 border-l-4 border-indigo-500 rounded-r-lg p-5">
-                        <div class="space-y-3">
-                            <div class="flex items-start sm:items-center">
-                                <span class="text-gray-700 font-medium min-w-[80px]">📧 Email:</span>
-                                <span class="text-gray-800 font-mono text-sm sm:text-base break-all">
-                                    {{ $email }}
-                                </span>
-                            </div>
-                            <div class="flex items-start sm:items-center">
-                                <span class="text-gray-700 font-medium min-w-[80px]">🔑 Password:</span>
-                                <span class="bg-gray-200 px-3 py-1 rounded-md font-mono font-semibold text-indigo-600 text-sm sm:text-base tracking-wider">
-                                    {{ $password }}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+                    <tr>
+                        <td style="padding-bottom: 20px;">
+                            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f9fafb; border-left: 4px solid #4f46e5; border-radius: 0 6px 6px 0; padding: 16px 18px;">
+                                <tr>
+                                    <td style="padding-bottom: 10px;">
+                                        <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                                            <tr>
+                                                <td style="color: #374151; font-weight: 600; width: 80px; vertical-align: top;">📧 Email:</td>
+                                                <td style="color: #1f2937; font-family: 'Courier New', monospace; font-size: 14px; word-break: break-all;">{{ $email }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                                            <tr>
+                                                <td style="color: #374151; font-weight: 600; width: 80px; vertical-align: top;">🔑 Password:</td>
+                                                <td style="color: #4f46e5; font-family: 'Courier New', monospace; font-size: 14px; font-weight: 600; letter-spacing: 1px; background: #e5e7eb; padding: 4px 12px; border-radius: 4px; display: inline-block;">{{ $password }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
                     <!-- Security Note -->
-                    <div class="mt-5 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                        <div class="flex items-start">
-                            <span class="text-yellow-600 text-xl mr-3">⚠️</span>
-                            <div>
-                                <p class="text-sm text-yellow-800 font-medium">Important Security Note</p>
-                                <p class="text-sm text-yellow-700">
-                                    For security reasons, we highly recommend changing your password
-                                    after your first login.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    <tr>
+                        <td style="padding-bottom: 24px;">
+                            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #fefce8; border: 1px solid #fde68a; border-radius: 8px; padding: 14px 16px;">
+                                <tr>
+                                    <td style="vertical-align: top; width: 32px;">
+                                        <span style="font-size: 20px;">⚠️</span>
+                                    </td>
+                                    <td>
+                                        <p style="font-size: 13px; color: #92400e; font-weight: 600; margin: 0 0 2px 0;">Important Security Note</p>
+                                        <p style="font-size: 13px; color: #78350f; margin: 0;">For security reasons, we highly recommend changing your password after your first login.</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
-                    <hr class="my-8 border-t-2 border-dashed border-gray-200">
+                    <!-- Divider -->
+                    <tr>
+                        <td style="padding-bottom: 24px;">
+                            <hr style="border: none; border-top: 2px dashed #e5e7eb; margin: 0;">
+                        </td>
+                    </tr>
 
                     <!-- Login Button -->
-                    <div class="text-center">
-                        <a
-                            href="{{ $loginUrl }}"
-                            class="inline-flex items-center px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
-                        >
-                            <span class="mr-2">🔐</span>
-                            Login to Your Account
-                        </a>
+                    <tr>
+                        <td style="padding-bottom: 24px; text-align: center;">
+                            <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                                <tr>
+                                    <td style="text-align: center; padding-bottom: 12px;">
+                                        <a href="{{ $loginUrl }}" style="display: inline-block; background: #4f46e5; color: #ffffff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                            <span style="margin-right: 8px;">🔐</span> Login to Your Account
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; color: #6b7280; font-size: 13px;">
+                                        <span>Or copy this link:</span>
+                                        <a href="{{ $loginUrl }}" style="color: #4f46e5; text-decoration: none; font-weight: 500; display: block; word-break: break-all; margin-top: 4px;">
+                                            {{ $loginUrl }}
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
-                        <div class="mt-4 text-sm text-gray-500">
-                            <span>Or copy this link:</span>
-                            <a href="{{ $loginUrl }}" class="text-indigo-600 hover:text-indigo-800 font-medium hover:underline block sm:inline">
-                                {{ $loginUrl }}
-                            </a>
-                        </div>
-                    </div>
-
-                    <hr class="my-8 border-t-2 border-dashed border-gray-200">
+                    <!-- Divider -->
+                    <tr>
+                        <td style="padding-bottom: 24px;">
+                            <hr style="border: none; border-top: 2px dashed #e5e7eb; margin: 0;">
+                        </td>
+                    </tr>
 
                     <!-- Next Steps -->
-                    <div class="bg-green-50 border-l-4 border-green-500 rounded-r-lg p-5">
-                        <div class="flex items-start">
-                            <span class="text-green-600 text-xl mr-3">✅</span>
-                            <div>
-                                <p class="text-gray-800 font-semibold mb-2">Next Steps:</p>
-                                <ul class="space-y-1 text-gray-600 text-sm list-disc list-inside">
-                                    <li>Complete your profile information</li>
-                                    <li>View your course schedule</li>
-                                    <li>Connect with fellow students</li>
-                                    <li>Explore learning resources</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    <tr>
+                        <td style="padding-bottom: 8px;">
+                            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f0fdf4; border-left: 4px solid #22c55e; border-radius: 0 6px 6px 0; padding: 16px 18px;">
+                                <tr>
+                                    <td style="vertical-align: top; width: 32px;">
+                                        <span style="font-size: 20px;">✅</span>
+                                    </td>
+                                    <td>
+                                        <p style="color: #1f2937; font-weight: 600; margin: 0 0 8px 0;">Next Steps:</p>
+                                        <ul style="margin: 0; padding-left: 20px; color: #4b5563; font-size: 14px; list-style: disc;">
+                                            <li style="margin-bottom: 4px;">Complete your profile information</li>
+                                            <li style="margin-bottom: 4px;">View your course schedule</li>
+                                            <li style="margin-bottom: 4px;">Connect with fellow students</li>
+                                            <li>Explore learning resources</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
 
                 <!-- Footer Section -->
-                <div class="bg-gray-50 px-6 py-5 sm:px-10 border-t border-gray-200">
-                    <div class="text-center text-sm text-gray-500 space-y-1">
-                        <p>© {{ date('Y') }} Your Institution Name. All rights reserved.</p>
-                        <p>
-                            Need help?
-                            <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium hover:underline">
-                                Contact Support
-                            </a>
-                        </p>
-                        <p class="text-xs text-gray-400">
-                            This is an automated message, please do not reply to this email.
-                        </p>
-                    </div>
-                </div>
-            </div>
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f9fafb; padding: 20px; border-top: 1px solid #e5e7eb; text-align: center;">
+                    <tr>
+                        <td style="text-align: center;">
+                            <p style="color: #6b7280; font-size: 13px; margin: 0 0 4px 0;">
+                                © {{ date('Y') }} Your Institution Name. All rights reserved.
+                            </p>
+                            <p style="color: #6b7280; font-size: 13px; margin: 0 0 4px 0;">
+                                Need help?
+                                <a href="#" style="color: #4f46e5; text-decoration: none; font-weight: 500;">Contact Support</a>
+                            </p>
+                            <p style="color: #9ca3af; font-size: 11px; margin: 0;">
+                                This is an automated message, please do not reply to this email.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 
-            <!-- Footer Note -->
-            <div class="mt-6 text-center text-xs text-gray-400">
-                <p>This email was sent to {{ $email }}</p>
-            </div>
-        </div>
-    </div>
-
+    <!-- Footer Note -->
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top: 16px;">
+        <tr>
+            <td style="text-align: center; color: #9ca3af; font-size: 11px;">
+                <p style="margin: 0;">This email was sent to {{ $email }}</p>
+            </td>
+        </tr>
+    </table>
+</div>

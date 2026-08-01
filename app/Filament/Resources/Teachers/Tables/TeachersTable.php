@@ -14,7 +14,13 @@ class TeachersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultPaginationPageOption(10)
+            ->paginationPageOptions([10, 25, 50, 100])
             ->columns([
+
+                TextColumn::make('sn')
+                    ->label('S.N.')
+                    ->rowIndex(),
                 TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
@@ -23,10 +29,10 @@ class TeachersTable
                 ImageColumn::make('user.profile_photo')
                     ->label('Photo')
                     ->circular(),
-                   TextColumn::make('user.name')
-                   ->label('Teacher')
+                TextColumn::make('user.name')
+                    ->label('Teacher')
                     ->searchable(),
-                    TextColumn::make('user.email')
+                TextColumn::make('user.email')
                     ->label('Email')
                     ->searchable(),
                 TextColumn::make('phone')

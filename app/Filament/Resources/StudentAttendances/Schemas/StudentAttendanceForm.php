@@ -6,7 +6,16 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
+use App\Models\AcademicYear;
+use App\Models\Section;
+use App\Models\Enrollment;
+use App\Models\Student;
+use App\Models\Teacher;
+use App\Models\Subject;
 
 class StudentAttendanceForm
 {
@@ -16,7 +25,7 @@ class StudentAttendanceForm
             ->components([
                   Select::make('academic_year_id')
                 ->label('Academic Year')
-                ->options(AcademicYear::pluck('name', 'id'))
+              ->options(AcademicYear::pluck('name', 'id')->toArray())
                 ->live()
                 ->required(),
 
@@ -71,8 +80,8 @@ class StudentAttendanceForm
                     Teacher::with('user')
                         ->get()
                         ->mapWithKeys(fn($teacher) => [
-                            $teacher->id => $teacher->user->name,
-                        ])
+                            $teacher->id => $teacher->user?->name,
+                        ])->toArray()
                 )
                 ->searchable()
                 ->required(),

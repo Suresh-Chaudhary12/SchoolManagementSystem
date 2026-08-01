@@ -15,6 +15,9 @@ class StudentsTable
     {
         return $table
             ->columns([
+                TextColumn::make('sn')
+                    ->label('S.N.')
+                    ->rowIndex(),
                 TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),

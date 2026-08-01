@@ -51,6 +51,27 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Show waiting message when success -->
+                    <div class="mb-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-blue-500 animate-pulse" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-blue-700 font-medium">
+                                    Your admission request has been submitted successfully!
+                                </p>
+                                <p class="text-sm text-blue-600 mt-1">
+                                    Please wait for the admin to review and approve your application. You will receive a notification once your request is processed.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 @endif
 
                 @if (session('error'))
@@ -70,241 +91,208 @@
                     </div>
                 @endif
 
-                <form id="admissionForm" method="POST" action="{{ route('admission.request.submit') }}" enctype="multipart/form-data" class="space-y-6">
-                    @csrf
+                <!-- Show form only if no success message -->
+                @if (!session('success'))
+                    <form id="admissionForm" method="POST" action="{{ route('admission.request.submit') }}" enctype="multipart/form-data" class="space-y-6">
+                        @csrf
 
-                    <!-- Personal Information Section -->
-                    <div class="border-b border-gray-200 pb-6">
-                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Personal Information</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Name -->
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
-                                    Full Name <span class="text-red-500">*</span>
-                                </label>
-                                <input id="name" type="text" name="name" value="{{ old('name') }}" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('name') border-red-500 @enderror"
-                                    placeholder="Enter your full name">
-                                @error('name')
-                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                                @enderror
+                        <!-- Personal Information Section -->
+                        <div class="border-b border-gray-200 pb-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex-shrink-0 bg-blue-100 rounded-full p-2">
+                                    <svg class="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                    </svg>
+                                </div>
+                                <h3 class="ml-2 text-lg font-semibold text-gray-800">Personal Information</h3>
+                                <span class="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Student Details</span>
                             </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Name -->
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Full Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <input id="name" type="text" name="name" value="{{ old('name') }}" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('name') border-red-500 @enderror"
+                                        placeholder="Enter your full name">
+                                    @error('name')
+                                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
 
-                            <!-- Email -->
-                            <div>
-                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-                                    Email Address <span class="text-red-500">*</span>
-                                </label>
-                                <input id="email" type="email" name="email" value="{{ old('email') }}" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('email') border-red-500 @enderror"
-                                    placeholder="you@example.com">
-                                @error('email')
-                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                                @enderror
+                                <!-- Email -->
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Email Address <span class="text-red-500">*</span>
+                                    </label>
+                                    <input id="email" type="email" name="email" value="{{ old('email') }}" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('email') border-red-500 @enderror"
+                                        placeholder="you@example.com">
+                                    @error('email')
+                                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Gender -->
+                                <div>
+                                    <label for="gender" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Gender <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="gender" name="gender" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('gender') border-red-500 @enderror">
+                                        <option value="">Select Gender</option>
+                                        <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Male</option>
+                                        <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Female</option>
+                                        <option value="other" {{ old('gender') == 'other' ? 'selected' : '' }}>Other</option>
+                                    </select>
+                                    @error('gender')
+                                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Date of Birth -->
+                                <div>
+                                    <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Date of Birth <span class="text-red-500">*</span>
+                                    </label>
+                                    <input id="dob" type="date" name="dob" value="{{ old('dob') }}"
+                                        required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('dob') border-red-500 @enderror">
+                                    @error('dob')
+                                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Address -->
+                                <div class="md:col-span-2">
+                                    <label for="address" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Residential Address <span class="text-red-500">*</span>
+                                    </label>
+                                    <input id="address" type="text" name="address" value="{{ old('address') }}"
+                                        required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('address') border-red-500 @enderror"
+                                        placeholder="Enter your complete residential address">
+                                    @error('address')
+                                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
                             </div>
                         </div>
+
+                        <!-- Guardian Information Section -->
+                        <div class="border-b border-gray-200 pb-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex-shrink-0 bg-green-100 rounded-full p-2">
+                                    <svg class="h-5 w-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                </div>
+                                <h3 class="ml-2 text-lg font-semibold text-gray-800">Guardian Information</h3>
+                                <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Parent/Guardian</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Guardian Name -->
+                                <div>
+                                    <label for="guardian_name" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Guardian Full Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <input id="guardian_name" type="text" name="guardian_name"
+                                        value="{{ old('guardian_name') }}" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('guardian_name') border-red-500 @enderror"
+                                        placeholder="Enter guardian's full name">
+                                    @error('guardian_name')
+                                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                
+
+                                <!-- Guardian Contact -->
+                                <div>
+                                    <label for="guardian_contact" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Contact Number <span class="text-red-500">*</span>
+                                    </label>
+                                    <input id="guardian_contact" type="text" name="guardian_contact"
+                                        value="{{ old('guardian_contact') }}" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('guardian_contact') border-red-500 @enderror"
+                                        placeholder="Enter guardian's phone number">
+                                    @error('guardian_contact')
+                                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+
+                           
+
+                               
+                            </div>
+                        </div>
+
+                        <!-- Submit Section -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <input id="terms" type="checkbox" name="terms" required
+                                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <label for="terms" class="ml-2 block text-sm text-gray-700">
+                                    I agree to the <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a> <span class="text-red-500">*</span>
+                                </label>
+                            </div>
+
+                            <div class="flex flex-col space-y-4">
+                                <button type="submit" id="submitBtn"
+                                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150">
+                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                                    </svg>
+                                    Submit Admission Request
+                                </button>
+
+                                <p class="text-center text-sm text-gray-600">
+                                    Already have an account?
+                                    <a href="{{ route('login') }}"
+                                        class="font-medium text-blue-600 hover:text-blue-500 hover:underline">
+                                        Sign in here
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                @else
+                    <!-- Show a button to go back or submit another request -->
+                    <div class="mt-6 text-center">
+                        <a href="{{ route('register') }}" 
+                            class="inline-flex items-center px-6 py-3 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                            Submit Another Request
+                        </a>
                     </div>
-
-                    <!-- Student Information Section -->
-                    <div class="border-b border-gray-200 pb-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Gender -->
-                            <div>
-                                <label for="gender" class="block text-sm font-medium text-gray-700 mb-1">
-                                    Gender <span class="text-red-500">*</span>
-                                </label>
-                                <select id="gender" name="gender" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('gender') border-red-500 @enderror">
-                                    <option value="">Select Gender</option>
-                                    <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Male</option>
-                                    <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Female</option>
-                                    <option value="other" {{ old('gender') == 'other' ? 'selected' : '' }}>Other</option>
-                                </select>
-                                @error('gender')
-                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Date of Birth -->
-                            <div>
-                                <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">
-                                    Date of Birth <span class="text-red-500">*</span>
-                                </label>
-                                <input id="dob" type="date" name="dob" value="{{ old('dob') }}"
-                                    required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('dob') border-red-500 @enderror">
-                                @error('dob')
-                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Address -->
-                            <div>
-                                <label for="address" class="block text-sm font-medium text-gray-700 mb-1">
-                                    Address <span class="text-red-500">*</span>
-                                </label>
-                                <input id="address" type="text" name="address" value="{{ old('address') }}"
-                                    required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('address') border-red-500 @enderror"
-                                    placeholder="Enter your address">
-                                @error('address')
-                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Guardian Name -->
-                            <div>
-                                <label for="guardian_name" class="block text-sm font-medium text-gray-700 mb-1">
-                                    Guardian Name <span class="text-red-500">*</span>
-                                </label>
-                                <input id="guardian_name" type="text" name="guardian_name"
-                                    value="{{ old('guardian_name') }}" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('guardian_name') border-red-500 @enderror"
-                                    placeholder="Enter guardian's full name">
-                                @error('guardian_name')
-                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Guardian Contact -->
-                            <div>
-                                <label for="guardian_contact" class="block text-sm font-medium text-gray-700 mb-1">
-                                    Guardian Contact <span class="text-red-500">*</span>
-                                </label>
-                                <input id="guardian_contact" type="text" name="guardian_contact"
-                                    value="{{ old('guardian_contact') }}" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('guardian_contact') border-red-500 @enderror"
-                                    placeholder="Enter guardian's phone number">
-                                @error('guardian_contact')
-                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Submit Section -->
-                    <div>
-                        <div class="flex items-center mb-4">
-                            <input id="terms" type="checkbox" name="terms" required
-                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
-                            <label for="terms" class="ml-2 block text-sm text-gray-700">
-                                I agree to the <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a> <span class="text-red-500">*</span>
-                            </label>
-                        </div>
-
-                        <div class="flex flex-col space-y-4">
-                            <button type="submit" id="submitBtn"
-                                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                                </svg>
-                                Submit Admission Request
-                            </button>
-
-                            <p class="text-center text-sm text-gray-600">
-                                Already have an account?
-                                <a href="{{ route('login') }}"
-                                    class="font-medium text-blue-600 hover:text-blue-500 hover:underline">
-                                    Sign in here
-                                </a>
-                            </p>
-                        </div>
-                    </div>
-                </form>
+                @endif
             </div>
         </div>
     </div>
 
     @push('scripts')
-        <!-- Include SweetAlert2 -->
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
         <script>
             document.addEventListener('DOMContentLoaded', function() {
-                // Show success message if exists
-                @if(session('success'))
-                    Swal.fire({
-                        icon: 'success',
-                        title: '🎉 Success!',
-                        text: '{{ session('success') }}',
-                        timer: 5000,
-                        timerProgressBar: true,
-                        showConfirmButton: true,
-                        confirmButtonColor: '#2563eb',
-                        confirmButtonText: 'OK',
-                        backdrop: 'rgba(0,0,0,0.4)',
-                        customClass: {
-                            popup: 'rounded-lg shadow-2xl',
-                            title: 'text-2xl font-bold text-gray-800',
-                            confirmButton: 'px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition duration-150'
-                        }
-                    });
-                @endif
-
-                // Show error message if exists
-                @if(session('error'))
-                    Swal.fire({
-                        icon: 'error',
-                        title: '❌ Error!',
-                        text: '{{ session('error') }}',
-                        timer: 5000,
-                        timerProgressBar: true,
-                        showConfirmButton: true,
-                        confirmButtonColor: '#dc2626',
-                        confirmButtonText: 'Try Again',
-                        backdrop: 'rgba(0,0,0,0.4)',
-                        customClass: {
-                            popup: 'rounded-lg shadow-2xl',
-                            title: 'text-2xl font-bold text-gray-800',
-                            confirmButton: 'px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg transition duration-150'
-                        }
-                    });
-                @endif
-
-                // Show validation errors if any
-                @if($errors->any())
-                    Swal.fire({
-                        icon: 'warning',
-                        title: '⚠️ Validation Error!',
-                        html: `
-                            <div style="text-align: left;">
-                                <p class="font-medium text-gray-700 mb-2">Please fix the following errors:</p>
-                                <ul style="list-style: disc; padding-left: 20px; color: #dc2626;">
-                                    @foreach($errors->all() as $error)
-                                        <li style="margin: 5px 0;">{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        `,
-                        showConfirmButton: true,
-                        confirmButtonColor: '#2563eb',
-                        confirmButtonText: 'OK, I understand',
-                        backdrop: 'rgba(0,0,0,0.4)',
-                        customClass: {
-                            popup: 'rounded-lg shadow-2xl max-w-md',
-                            confirmButton: 'px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition duration-150'
-                        }
-                    });
-                @endif
-
-                // Form submission with loading state
                 const form = document.getElementById('admissionForm');
                 const submitBtn = document.getElementById('submitBtn');
 
-                if (form) {
+                if (form && submitBtn) {
                     form.addEventListener('submit', function(e) {
                         // Validate terms checkbox
                         const termsCheckbox = document.getElementById('terms');
                         if (!termsCheckbox.checked) {
                             e.preventDefault();
-                            Swal.fire({
-                                icon: 'warning',
-                                title: '⚠️ Terms Required',
-                                text: 'Please agree to the Terms of Service and Privacy Policy before submitting.',
-                                confirmButtonColor: '#2563eb',
-                                confirmButtonText: 'OK',
-                            });
+                            alert('Please agree to the Terms of Service and Privacy Policy before submitting.');
                             return;
                         }
 
@@ -318,41 +306,6 @@
                             Submitting...
                         `;
                         submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-
-                        // Show confirmation dialog before submit
-                        e.preventDefault();
-                        Swal.fire({
-                            icon: 'question',
-                            title: '📝 Confirm Submission',
-                            text: 'Are you sure you want to submit this admission request?',
-                            showCancelButton: true,
-                            confirmButtonColor: '#2563eb',
-                            cancelButtonColor: '#6b7280',
-                            confirmButtonText: 'Yes, Submit',
-                            cancelButtonText: 'Cancel',
-                            backdrop: 'rgba(0,0,0,0.4)',
-                            customClass: {
-                                popup: 'rounded-lg shadow-2xl',
-                                confirmButton: 'px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition duration-150',
-                                cancelButton: 'px-6 py-2.5 bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition duration-150'
-                            }
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                // Submit the form
-                                form.submit();
-                            } else {
-                                // Reset button state
-                                submitBtn.disabled = false;
-                                submitBtn.innerHTML = `
-                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                                    </svg>
-                                    Submit Admission Request
-                                `;
-                                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
-                            }
-                        });
                     });
                 }
 
@@ -382,25 +335,25 @@
 
     @push('styles')
         <style>
-            /* SweetAlert2 custom styles */
-            .swal2-popup {
-                font-family: inherit !important;
-            }
-            .swal2-title {
-                font-weight: 600 !important;
-            }
-            .swal2-html-container {
-                font-size: 16px !important;
-            }
-            .swal2-actions {
-                gap: 8px !important;
-            }
             /* Loading button animation */
             @keyframes spin {
                 to { transform: rotate(360deg); }
             }
             .animate-spin {
                 animation: spin 1s linear infinite;
+            }
+
+            /* Pulse animation for waiting message */
+            @keyframes pulse {
+                0%, 100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.5;
+                }
+            }
+            .animate-pulse {
+                animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
             }
         </style>
     @endpush

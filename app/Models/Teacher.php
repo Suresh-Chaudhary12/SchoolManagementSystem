@@ -17,11 +17,13 @@ class Teacher extends Model
         'status',
     ];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
-    public function subjects(){
-        return $this->belongsToMany(Subject::class,'subject_teachers');
+    public function subjects()
+    {
+        return $this->belongsToMany(Subject::class, 'subject_teachers');
     }
     public function classes()
     {
@@ -34,5 +36,12 @@ class Teacher extends Model
     public function examSubjects()
     {
         return $this->hasMany(ExamSubject::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::deleting(function ($teacher) {
+            $teacher->user?->delete();
+        });
     }
 }
