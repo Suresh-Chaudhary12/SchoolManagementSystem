@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('results', function (Blueprint $table) {
+        Schema::create('fees', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('exam_subject_id')->constrained('exam_subjects')->cascadeOnDelete();
+             $table->foreignId('school_id')->constrained('schools')->cascadeOnDelete();
             $table->foreignId('student_id')->constrained('students')->cascadeOnDelete();
-            $table->decimal('mark_obtained', 10, 2);
-            $table->string('grade')->nullable();
-            $table->string('remarks')->nullable();
+            $table->string('fee_type');
+            $table->decimal('amount', 15, 2);
+            $table->date('due_date');
+            $table->enum('paid_status', ['unpaid', 'partial', 'paid'])->default('unpaid');
+            $table->enum('payment_type', ['cash',  'Khalti'])->default('cash');
             $table->timestamps();
         });
     }
@@ -27,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('results');
+        Schema::dropIfExists('fees');
     }
 };

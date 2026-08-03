@@ -39,6 +39,10 @@ class Student extends Model
     {
         return $this->hasMany(Fee::class);
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 
     protected static function booted(): void
     {

@@ -29,10 +29,15 @@ class Teacher extends Model
     {
         return $this->hasMany(SchoolClass::class, 'class_teacher_id');
     }
-    public function attendances()
+    public function studentAttendances()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->hasMany(StudentAttendance::class);
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
+    
     public function examSubjects()
     {
         return $this->hasMany(ExamSubject::class);

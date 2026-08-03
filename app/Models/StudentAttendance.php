@@ -25,4 +25,8 @@ public function teacher()
 {
     return $this->belongsTo(Teacher::class);
 }
+public function school()
+    {
+        return $this->belongsTo(School::class);
+    }   
 }

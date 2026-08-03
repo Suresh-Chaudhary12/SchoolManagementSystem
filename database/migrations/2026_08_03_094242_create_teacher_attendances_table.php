@@ -11,18 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('student_attendances', function (Blueprint $table) {
+        Schema::create('teacher_attendances', function (Blueprint $table) {
             $table->id();
-             $table->foreignId('enrollment_id')
-                ->constrained()
-                ->cascadeOnDelete();
-
-
-            $table->foreignId('teacher_id')
+             $table->foreignId('school_id') ->constrained() ->cascadeOnDelete();
+             $table->foreignId('teacher_id')
                 ->constrained()
                 ->cascadeOnDelete();
 
             $table->date('date');
+
+            $table->time('check_in')->nullable();
+
+            $table->time('check_out')->nullable();
 
             $table->enum('status', [
                 'present',
@@ -33,8 +33,7 @@ return new class extends Migration
 
             $table->text('remarks')->nullable();
             $table->timestamps();
-            
-              $table->unique(['enrollment_id', 'date']);
+             $table->unique(['teacher_id', 'date']);
         });
     }
 
@@ -43,6 +42,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('student_attendances');
+        Schema::dropIfExists('teacher_attendances');
     }
 };

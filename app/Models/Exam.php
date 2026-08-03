@@ -29,4 +29,8 @@ class Exam extends Model
     {
         return $this->hasMany(ExamSubject::class);
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

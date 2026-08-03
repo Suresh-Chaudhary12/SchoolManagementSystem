@@ -11,11 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('school_classes', function (Blueprint $table) {
+        Schema::create('academic_years', function (Blueprint $table) {
             $table->id();
+            
+            $table->foreignId('school_id') ->constrained() ->cascadeOnDelete();
             $table->string('name');
-            $table->foreignId('teacher_id')->nullable()
-                ->constrained('teachers')->nullOnDelete();
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->boolean('is_active')->default(false);
             $table->timestamps();
         });
     }
@@ -25,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('school_classes');
+        Schema::dropIfExists('academic_years');
     }
 };

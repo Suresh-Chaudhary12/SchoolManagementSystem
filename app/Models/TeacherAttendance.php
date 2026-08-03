@@ -20,4 +20,8 @@ class TeacherAttendance extends Model
     {
         return $this->belongsTo(Teacher::class);
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

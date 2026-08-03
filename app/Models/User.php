@@ -60,6 +60,10 @@ class User extends Authenticatable
     {
         return $this->hasOne(Student::class);
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 
     public function notices()
     {

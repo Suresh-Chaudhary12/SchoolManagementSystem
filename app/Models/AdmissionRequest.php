@@ -93,4 +93,8 @@ class AdmissionRequest extends Model
     {
         return $this->status === 'rejected';
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

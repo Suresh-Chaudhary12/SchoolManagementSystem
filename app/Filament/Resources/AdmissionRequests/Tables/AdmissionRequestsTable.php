@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\AdmissionRequests\Tables;
 
-use App\Mail\AdmissionApprovedMail;  // Changed to your existing mail class
+use App\Mail\AdmissionApprovedMail;  
 use App\Models\Student;
 use App\Models\User;
 use Filament\Actions\Action;

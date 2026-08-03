@@ -11,10 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('subjects', function (Blueprint $table) {
+        Schema::create('notices', function (Blueprint $table) {
             $table->id();
-            $table->string('subject_name');
-            $table->string('code');
+             $table->foreignId('school_id')->constrained('schools')->cascadeOnDelete();
+            $table->string('title');
+            $table->foreignId('posted_by')->constrained('users')->cascadeOnDelete();
+            $table->date('posted_date');
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }
@@ -24,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('subjects');
+        Schema::dropIfExists('notices');
     }
 };

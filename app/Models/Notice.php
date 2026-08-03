@@ -18,4 +18,8 @@ class Notice extends Model
     {
         return $this->belongsTo(User::class, 'posted_by');
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

@@ -23,4 +23,8 @@ class Result extends Model
     {
         return $this->belongsTo(Student::class);
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

@@ -21,6 +21,12 @@ class AcademicYear extends Model
     {
         return $this->hasMany(Exam::class);
     }
-
-    
+    public function academicYears()
+    {
+        return $this->hasMany(AcademicYear::class);
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

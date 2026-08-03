@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('teacher_assignments', function (Blueprint $table) {
             $table->id();
+             $table->foreignId('school_id')->constrained('schools')->cascadeOnDelete();
             $table->foreignId('teacher_id')
                 ->constrained('teachers')
                 ->cascadeOnDelete();
@@ -29,8 +30,7 @@ return new class extends Migration
                 ->constrained('academic_years')
                 ->cascadeOnDelete();
             $table->timestamps();
-            
-             $table->unique([
+            $table->unique([
                 'teacher_id',
                 'subject_id',
                 'section_id',

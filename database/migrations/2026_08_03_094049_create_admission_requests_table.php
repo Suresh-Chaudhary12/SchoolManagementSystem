@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('admission_requests', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('school_id')->constrained('schools')->cascadeOnDelete();
              $table->string('name');
-            $table->string('email')->unique();
+            $table->string('email');
 
             $table->enum('gender', ['male', 'female', 'other']);
             $table->date('dob');
@@ -31,6 +32,7 @@ return new class extends Migration
 
             $table->text('remarks')->nullable();
             $table->timestamps();
+             $table->unique(['school_id', 'email']);
         });
     }
 

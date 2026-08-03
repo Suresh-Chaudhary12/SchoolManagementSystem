@@ -33,5 +33,9 @@ class SchoolClass extends Model
 {
     return $this->hasMany(Enrollment::class);
 }
+public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 
 }
