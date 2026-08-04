@@ -9,6 +9,7 @@ class ClassSubject extends Model
      protected $fillable = [
         'school_class_id',
         'subject_id',
+        'school_id',
     ];
     public function schoolClass()
     {

@@ -10,6 +10,7 @@ class TeacherAssignment extends Model
         'teacher_id',
         'subject_id',
         'section_id',
+        'school_id',
         'academic_year_id',
     ];
 

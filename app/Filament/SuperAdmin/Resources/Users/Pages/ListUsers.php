@@ -1,14 +1,13 @@
 <?php
+namespace App\Filament\SuperAdmin\Resources\Users\Pages;
 
-namespace App\Filament\Resources\Schools\Pages;
-
-use App\Filament\Resources\Schools\SchoolResource;
+use App\Filament\SuperAdmin\Resources\Users\UserResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
-class ListSchools extends ListRecords
+class ListUsers extends ListRecords
 {
-    protected static string $resource = SchoolResource::class;
+    protected static string $resource = UserResource::class;
 
     protected function getHeaderActions(): array
     {

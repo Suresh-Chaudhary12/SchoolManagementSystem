@@ -13,6 +13,7 @@ class TeacherAttendance extends Model
         'check_in',
         'check_out',
         'status',
+        'school_id',
         'remarks',
     ];
 

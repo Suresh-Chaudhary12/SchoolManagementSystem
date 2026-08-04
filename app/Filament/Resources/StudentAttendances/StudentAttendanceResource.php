@@ -8,12 +8,13 @@ use App\Filament\Resources\StudentAttendances\Pages\ListStudentAttendances;
 use App\Filament\Resources\StudentAttendances\Schemas\StudentAttendanceForm;
 use App\Filament\Resources\StudentAttendances\Tables\StudentAttendancesTable;
 use App\Models\StudentAttendance;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class StudentAttendanceResource extends Resource
 {
@@ -50,4 +51,7 @@ class StudentAttendanceResource extends Resource
             'edit' => EditStudentAttendance::route('/{record}/edit'),
         ];
     }
+    
+        use BelongsToSchool;
+
 }

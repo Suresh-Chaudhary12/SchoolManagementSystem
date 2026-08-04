@@ -8,6 +8,7 @@ class AcademicYear extends Model
 {
     protected $fillable = [
         'name',
+        'school_id',
         'start_date',
         'end_date',
         'is_active',

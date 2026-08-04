@@ -6,6 +6,7 @@ use App\Filament\Resources\Teachers\TeacherResource;
 use App\Mail\TeacherAccountMail;
 use App\Models\Teacher;
 use App\Models\User;
+
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,7 @@ use Illuminate\Support\Str;
 
 class CreateTeacher extends CreateRecord
 {
+
     protected static string $resource = TeacherResource::class;
 
    protected function handleRecordCreation(array $data): Teacher
@@ -25,6 +27,7 @@ class CreateTeacher extends CreateRecord
 
         // Create User
         $user = User::create([
+            'school_id' => auth()->user()->school_id,
             'name' => $data['user']['name'],
             'email' => $data['user']['email'],
             'password' => Hash::make($plainPassword),
@@ -34,6 +37,7 @@ class CreateTeacher extends CreateRecord
 
         // Create Teacher
         $teacher = Teacher::create([
+            'school_id' => auth()->user()->school_id,
             'user_id' => $user->id,
             'phone' => $data['phone'],
             'qualification' => $data['qualification'],
@@ -56,4 +60,6 @@ class CreateTeacher extends CreateRecord
         return $teacher;
     });
 }
+
+
 }

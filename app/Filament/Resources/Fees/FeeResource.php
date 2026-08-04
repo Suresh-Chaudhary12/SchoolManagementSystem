@@ -8,6 +8,7 @@ use App\Filament\Resources\Fees\Pages\ListFees;
 use App\Filament\Resources\Fees\Schemas\FeeForm;
 use App\Filament\Resources\Fees\Tables\FeesTable;
 use App\Models\Fee;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -49,4 +50,7 @@ protected static ?int $navigationSort = 1;
             'edit' => EditFee::route('/{record}/edit'),
         ];
     }
+
+        use BelongsToSchool;
+  
 }

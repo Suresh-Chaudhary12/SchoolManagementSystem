@@ -12,6 +12,7 @@ class Subject extends Model
 
     protected $fillable = [
         'subject_name',
+        'school_id',
         'code',
     ];
 

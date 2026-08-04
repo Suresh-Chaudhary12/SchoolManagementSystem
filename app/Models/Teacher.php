@@ -14,6 +14,7 @@ class Teacher extends Model
         'joining_date',
         'address',
         'salary',
+        'school_id',
         'status',
     ];
 
@@ -37,7 +38,7 @@ class Teacher extends Model
     {
         return $this->belongsTo(School::class);
     }
-    
+
     public function examSubjects()
     {
         return $this->hasMany(ExamSubject::class);

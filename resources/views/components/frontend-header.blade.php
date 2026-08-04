@@ -35,6 +35,10 @@
                     class="nav-link px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 {{ request()->routeIs('about') ? 'text-indigo-600 active-link' : 'text-slate-600 hover:text-indigo-600' }}">
                     About
                 </a>
+                <a href="{{ route('frontend.schools') }}"
+                    class="nav-link px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 {{ request()->routeIs('frontend.schools') || request()->routeIs('frontend.school.detail') ? 'text-indigo-600 active-link' : 'text-slate-600 hover:text-indigo-600' }}">
+                    Schools
+                </a>
                 <a href="#features"
                     class="nav-link px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 {{ request()->is('features') ? 'text-indigo-600 active-link' : 'text-slate-600 hover:text-indigo-600' }}">
                     Features
@@ -142,6 +146,16 @@
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v14M9 5v14M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/>
                     </svg>
                     <span class="flex-1 ms-3 whitespace-nowrap">About Us</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('frontend.schools') }}"
+                   class="flex items-center px-3 py-2.5 rounded-xl transition-all duration-200 {{ request()->routeIs('frontend.schools') || request()->routeIs('frontend.school.detail') ? 'bg-indigo-50 text-indigo-600' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 group' }}">
+                    <svg class="shrink-0 w-5 h-5 transition duration-75 {{ request()->routeIs('frontend.schools') || request()->routeIs('frontend.school.detail') ? 'text-indigo-600' : 'group-hover:text-indigo-600' }}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"/>
+                    </svg>
+                    <span class="flex-1 ms-3 whitespace-nowrap">Schools</span>
                 </a>
             </li>
 

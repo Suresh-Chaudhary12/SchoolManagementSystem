@@ -10,6 +10,7 @@ class Fee extends Model
         'student_id',
         'fee_type',
         'amount',
+        'school_id',
         'due_date',
         'paid_status',
         'payment_type',

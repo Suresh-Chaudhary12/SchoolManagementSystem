@@ -13,6 +13,7 @@ class StudentAttendance extends Model
     'teacher_id',
     'date',
     'status',
+    'school_id',
     'remarks',
 ];
 
@@ -28,5 +29,5 @@ public function teacher()
 public function school()
     {
         return $this->belongsTo(School::class);
-    }   
+    }
 }

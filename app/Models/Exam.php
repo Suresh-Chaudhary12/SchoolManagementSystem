@@ -12,6 +12,7 @@ class Exam extends Model
         'academic_year_id',
         'start_date',
         'end_date',
+        'school_id',
     ];
 
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\Users\Tables;
+namespace App\Filament\SuperAdmin\Resources\Users\Tables;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -13,8 +13,8 @@ class UsersTable
     public static function configure(Table $table): Table
     {
         return $table
-         ->defaultPaginationPageOption(10)
-        ->paginationPageOptions([10, 25, 50, 100])
+            ->defaultPaginationPageOption(10)
+            ->paginationPageOptions([10, 25, 50, 100])
             ->columns([
                 TextColumn::make('name')
                     ->searchable(),
@@ -23,6 +23,10 @@ class UsersTable
                     ->searchable(),
                 TextColumn::make('email_verified_at')
                     ->dateTime()
+                    ->sortable(),
+                TextColumn::make('school.name')
+                    ->label('School')
+                    ->searchable()
                     ->sortable(),
                 TextColumn::make('role')
                     ->badge(),

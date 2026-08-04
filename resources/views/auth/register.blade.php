@@ -1,3 +1,4 @@
+{{-- resources/views/frontend/admission.blade.php --}}
 <x-frontend-layout>
     <div class="min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
@@ -93,8 +94,77 @@
 
                 <!-- Show form only if no success message -->
                 @if (!session('success'))
-                    <form id="admissionForm" method="POST" action="{{ route('admission.request.submit') }}" enctype="multipart/form-data" class="space-y-6">
+                    <form id="admissionForm" method="POST" action="{{ route('admission.request.submit') }}" class="space-y-6">
                         @csrf
+
+                        <!-- School Selection Section -->
+                        <div class="border-b border-gray-200 pb-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex-shrink-0 bg-purple-100 rounded-full p-2">
+                                    <svg class="h-5 w-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                </div>
+                                <h3 class="ml-2 text-lg font-semibold text-gray-800">School Selection</h3>
+                                <span class="ml-2 text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Required</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-6">
+                                @if(isset($school) && $school)
+                                    <!-- Show selected school -->
+                                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                        <div class="flex items-center">
+                                            @if($school->logo)
+                                                <img src="{{ asset('storage/' . $school->logo) }}"
+                                                     alt="{{ $school->name }}"
+                                                     class="h-12 w-12 rounded-full object-cover mr-4 border-2 border-blue-300">
+                                            @else
+                                                <div class="h-12 w-12 rounded-full bg-blue-200 flex items-center justify-center mr-4">
+                                                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                                    </svg>
+                                                </div>
+                                            @endif
+                                            <div>
+                                                <p class="text-sm text-gray-600">Applying for:</p>
+                                                <p class="font-semibold text-blue-700">{{ $school->name }}</p>
+                                                @if($school->address)
+                                                    <p class="text-xs text-gray-500">{{ $school->address }}</p>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="school_id" value="{{ $school->id }}">
+                                @else
+                                    <!-- School dropdown -->
+                                    <div>
+                                        <label for="school_id" class="block text-sm font-medium text-gray-700 mb-1">
+                                            Select School <span class="text-red-500">*</span>
+                                        </label>
+                                        <select id="school_id" name="school_id" required
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('school_id') border-red-500 @enderror">
+                                            <option value="">-- Select a School --</option>
+                                            @php
+                                                $schools = \App\Models\School::where('status', true)->get();
+                                            @endphp
+                                            @foreach($schools as $schoolOption)
+                                                <option value="{{ $schoolOption->id }}" {{ old('school_id') == $schoolOption->id ? 'selected' : '' }}>
+                                                    {{ $schoolOption->name }}
+                                                    @if($schoolOption->address)
+                                                        - {{ $schoolOption->address }}
+                                                    @endif
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error('school_id')
+                                            <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
 
                         <!-- Personal Information Section -->
                         <div class="border-b border-gray-200 pb-6">
@@ -108,7 +178,7 @@
                                 <h3 class="ml-2 text-lg font-semibold text-gray-800">Personal Information</h3>
                                 <span class="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Student Details</span>
                             </div>
-                            
+
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Name -->
                                 <div>
@@ -134,6 +204,7 @@
                                     @error('email')
                                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                     @enderror
+                                    <p class="mt-1 text-xs text-gray-500">This email must be unique for this school</p>
                                 </div>
 
                                 <!-- Gender -->
@@ -194,7 +265,7 @@
                                 <h3 class="ml-2 text-lg font-semibold text-gray-800">Guardian Information</h3>
                                 <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Parent/Guardian</span>
                             </div>
-                            
+
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Guardian Name -->
                                 <div>
@@ -210,8 +281,6 @@
                                     @enderror
                                 </div>
 
-                                
-
                                 <!-- Guardian Contact -->
                                 <div>
                                     <label for="guardian_contact" class="block text-sm font-medium text-gray-700 mb-1">
@@ -225,11 +294,32 @@
                                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                                     @enderror
                                 </div>
+                            </div>
+                        </div>
 
+                        <!-- Remarks Section -->
+                        <div class="border-b border-gray-200 pb-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex-shrink-0 bg-yellow-100 rounded-full p-2">
+                                    <svg class="h-5 w-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                    </svg>
+                                </div>
+                                <h3 class="ml-2 text-lg font-semibold text-gray-800">Additional Information</h3>
+                                <span class="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">Optional</span>
+                            </div>
 
-                           
-
-                               
+                            <div>
+                                <label for="remarks" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Remarks / Additional Notes
+                                </label>
+                                <textarea id="remarks" name="remarks" rows="4"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('remarks') border-red-500 @enderror"
+                                    placeholder="Any additional information you'd like to share...">{{ old('remarks') }}</textarea>
+                                @error('remarks')
+                                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                                @enderror
                             </div>
                         </div>
 
@@ -266,7 +356,7 @@
                 @else
                     <!-- Show a button to go back or submit another request -->
                     <div class="mt-6 text-center">
-                        <a href="{{ route('register') }}" 
+                        <a href="{{ route('register') }}"
                             class="inline-flex items-center px-6 py-3 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -309,24 +399,12 @@
                     });
                 }
 
-                // Profile photo preview
-                const photoInput = document.getElementById('profile_photo');
-                const previewContainer = document.getElementById('photo-preview');
-                const previewImage = document.getElementById('preview-image');
-
-                if (photoInput) {
-                    photoInput.addEventListener('change', function(e) {
-                        const file = e.target.files[0];
-                        if (file) {
-                            const reader = new FileReader();
-                            reader.onload = function(event) {
-                                previewImage.src = event.target.result;
-                                previewContainer.classList.remove('hidden');
-                            };
-                            reader.readAsDataURL(file);
-                        } else {
-                            previewContainer.classList.add('hidden');
-                        }
+                // School selection change
+                const schoolSelect = document.getElementById('school_id');
+                if (schoolSelect) {
+                    schoolSelect.addEventListener('change', function() {
+                        // You can add AJAX here to load classes/sections for selected school
+                        console.log('School selected:', this.value);
                     });
                 }
             });
@@ -354,6 +432,11 @@
             }
             .animate-pulse {
                 animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+
+            /* Smooth transitions */
+            .transition {
+                transition: all 0.2s ease-in-out;
             }
         </style>
     @endpush

@@ -8,6 +8,7 @@ use App\Filament\Resources\Enrollments\Pages\ListEnrollments;
 use App\Filament\Resources\Enrollments\Schemas\EnrollmentForm;
 use App\Filament\Resources\Enrollments\Tables\EnrollmentsTable;
 use App\Models\Enrollment;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -49,5 +50,9 @@ protected static ?int $navigationSort = 5;
             'create' => CreateEnrollment::route('/create'),
             'edit' => EditEnrollment::route('/{record}/edit'),
         ];
+
     }
+  
+        use BelongsToSchool;
+
 }

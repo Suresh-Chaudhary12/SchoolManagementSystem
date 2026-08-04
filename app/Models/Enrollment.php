@@ -14,6 +14,7 @@ class Enrollment extends Model
         'academic_year_id',
         'roll_no',
         'status',
+        'school_id',
     ];
 
     public function student()

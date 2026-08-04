@@ -12,6 +12,7 @@ class Notice extends Model
         'posted_by',
         'posted_date',
         'description',
+        'school_id',
     ];
 
     public function postedBy()

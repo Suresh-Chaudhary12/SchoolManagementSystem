@@ -10,8 +10,19 @@ class School extends Model
         'name',
         'address',
         'email',
+        'school_id',
         'phone',
         'logo',
+        'city',
+        'district',
+        'province',
+        'country',
+        'principal_name',
+        
+        'established_date',
+        'website',
+        'description',
+
         'status',
     ];
     public function users()

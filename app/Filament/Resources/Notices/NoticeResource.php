@@ -8,6 +8,7 @@ use App\Filament\Resources\Notices\Pages\ListNotices;
 use App\Filament\Resources\Notices\Schemas\NoticeForm;
 use App\Filament\Resources\Notices\Tables\NoticesTable;
 use App\Models\Notice;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -50,4 +51,7 @@ class NoticeResource extends Resource
             'edit' => EditNotice::route('/{record}/edit'),
         ];
     }
+  
+        use BelongsToSchool;
+
 }

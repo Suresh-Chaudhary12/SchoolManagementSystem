@@ -17,8 +17,16 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('address')->nullable();
+             $table->string('city')->nullable();
+    $table->string('district')->nullable();
+    $table->string('province')->nullable();
+    $table->string('country')->default('Nepal');
             $table->string('logo')->nullable();
-            $table->text('description')->nullable();
+              $table->string('website')->nullable();
+    $table->string('principal_name')->nullable();
+    $table->date('established_at')->nullable();
+    $table->text('description')->nullable();
+
             $table->boolean('status')->default(true);
             $table->timestamps();
         });

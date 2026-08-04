@@ -9,6 +9,7 @@ class Section extends Model
     protected $fillable = [
         'school_class_id',
         'name',
+        'school_id',
     ];
 
     public function schoolClass()

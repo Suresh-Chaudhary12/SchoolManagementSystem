@@ -4,6 +4,7 @@ namespace App\Filament\Resources\TeacherAttendances\Pages;
 
 use App\Filament\Resources\TeacherAttendances\TeacherAttendanceResource;
 use App\Models\TeacherAttendance;
+
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 
@@ -19,6 +20,7 @@ class CreateTeacherAttendance extends CreateRecord
 
             $record = TeacherAttendance::updateOrCreate(
                 [
+                    'school_id'=> auth()->user()->school_id,
                     'teacher_id' => $attendance['teacher_id'],
                     'date' => $data['date'],
                 ],
@@ -44,4 +46,5 @@ class CreateTeacherAttendance extends CreateRecord
     {
         return static::getResource()::getUrl('index');
     }
+
 }

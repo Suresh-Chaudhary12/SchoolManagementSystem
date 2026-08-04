@@ -12,6 +12,7 @@ class ExamSubject extends Model
         'teacher_id',
         'full_marks',
         'pass_marks',
+        'school_id',
     ];
 
     public function exam()

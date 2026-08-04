@@ -8,6 +8,7 @@ use App\Filament\Resources\TeacherAssignments\Pages\ListTeacherAssignments;
 use App\Filament\Resources\TeacherAssignments\Schemas\TeacherAssignmentForm;
 use App\Filament\Resources\TeacherAssignments\Tables\TeacherAssignmentsTable;
 use App\Models\TeacherAssignment;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -50,4 +51,7 @@ class TeacherAssignmentResource extends Resource
             'edit' => EditTeacherAssignment::route('/{record}/edit'),
         ];
     }
+    
+        use BelongsToSchool;
+
 }

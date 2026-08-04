@@ -8,6 +8,7 @@ use App\Filament\Resources\Results\Pages\ListResults;
 use App\Filament\Resources\Results\Schemas\ResultForm;
 use App\Filament\Resources\Results\Tables\ResultsTable;
 use App\Models\Result;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -50,4 +51,7 @@ protected static ?int $navigationSort = 2;
             'edit' => EditResult::route('/{record}/edit'),
         ];
     }
+  
+        use BelongsToSchool;
+
 }

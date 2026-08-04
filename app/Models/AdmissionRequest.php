@@ -13,6 +13,8 @@ class AdmissionRequest extends Model
         'name',
         'email',
         'gender',
+        'phone',
+        'school_id',
         'dob',
         'address',
         'guardian_name',

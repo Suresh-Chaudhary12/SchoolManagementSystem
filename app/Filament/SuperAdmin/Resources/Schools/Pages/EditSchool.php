@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\Schools\Pages;
+namespace App\Filament\SuperAdmin\Resources\Schools\Pages;
 
-use App\Filament\Resources\Schools\SchoolResource;
+use App\Filament\SuperAdmin\Resources\Schools\SchoolResource;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
