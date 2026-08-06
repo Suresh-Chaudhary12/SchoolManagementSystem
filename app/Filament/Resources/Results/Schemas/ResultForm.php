@@ -18,20 +18,23 @@ class ResultForm
             ->components([
 
                 Select::make('exam_subject_id')
-                    ->label('Subject')
-                    ->options(
-                        ExamSubject::with('subject')
-                            ->get()
-                            ->mapWithKeys(function ($examSubject) {
-                                return [
-                                    $examSubject->id => $examSubject->subject?->subject_name ?? 'No Subject',
-                                ];
-                            })
-                            ->toArray()
-                    )
-                    ->searchable()
-                    ->preload()
-                    ->required(),
+    ->label('Exam Subject')
+    ->options(
+        ExamSubject::with(['exam', 'subject'])
+            ->get()
+            ->mapWithKeys(function ($examSubject) {
+                return [
+                    $examSubject->id =>
+                        ($examSubject->exam?->exam_name ?? 'No Exam')
+                        . ' - ' .
+                        ($examSubject->subject?->subject_name ?? 'No Subject'),
+                ];
+            })
+            ->toArray()
+    )
+    ->searchable()
+    ->preload()
+    ->required(),
                 Select::make('student_id')
                     ->label('Student')
                     ->options(

@@ -70,12 +70,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Notice::class, 'posted_by');
     }
-   
+
     public function canAccessPanel(Panel $panel): bool
 {
     return match ($panel->getId()) {
         'super-admin' => $this->role === 'super_admin',
-        'admin' => $this->role === 'admin',
+          'admin' => $this->role === 'school_admin',
         default => false,
     };
 }

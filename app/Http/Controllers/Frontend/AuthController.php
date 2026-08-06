@@ -26,7 +26,7 @@ class AuthController extends Controller
         $remember = $request->boolean('remember');
 
         // Attempt login
-        if (!Auth::attempt($credentials, $remember)) {
+        if (!Auth::guard('student')->attempt($credentials, $remember)) {
             return back()
                 ->withErrors([
                     'email' => 'Invalid email or password.',
@@ -36,12 +36,12 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        $user = Auth::user();
+        $user = Auth::guard('student')->user();
 
 
         // Admin login not allowed from frontend
-        if ($user->role === 'admin') {
-            Auth::logout();
+        if ($user->role === 'school_admin' || $user->role === 'super_admin') {
+            Auth::guard('student')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
@@ -84,12 +84,13 @@ class AuthController extends Controller
         return redirect()->route('login')
             ->with('error', 'Invalid user role. Please contact support.');
     }
-
     public function logout(Request $request)
     {
-        Auth::logout();
+        Auth::guard('student')->logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('login')
             ->with('success', 'You have been logged out successfully.');
     }

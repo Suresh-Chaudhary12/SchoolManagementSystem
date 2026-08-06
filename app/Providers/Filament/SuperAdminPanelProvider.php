@@ -26,6 +26,7 @@ class SuperAdminPanelProvider extends PanelProvider
         return $panel
             ->id('super-admin')
             ->path('super-admin')
+            ->authGuard('super_admin')
             ->brandName('Super Admin')
             ->login()
             ->registration()

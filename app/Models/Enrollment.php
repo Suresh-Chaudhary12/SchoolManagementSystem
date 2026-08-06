@@ -11,6 +11,7 @@ class Enrollment extends Model
      protected $fillable = [
         'student_id',
         'section_id',
+
         'academic_year_id',
         'roll_no',
         'status',
@@ -41,4 +42,5 @@ class Enrollment extends Model
     {
         return $this->belongsTo(School::class);
     }
+    
 }

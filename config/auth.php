@@ -42,15 +42,23 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-         ],
-        // 'guards' => [
-        // 'admin' => [
-        //     'driver' => 'session',
-        //     'provider' => 'admins',
-        // ],
-        // ],
 
+         'student' => [
+        'driver' => 'session',
+        'provider' => 'users',
+    ],
 
+    'admin' => [
+        'driver' => 'session',
+        'provider' => 'users',
+    ],
+
+    'super_admin' => [
+        'driver' => 'session',
+        'provider' => 'users',
+
+    ],
+    ],
     /*
     |--------------------------------------------------------------------------
     | User Providers
@@ -73,7 +81,7 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],
-       
+
         // 'users' => [
         //     'driver' => 'database',
         //     'table' => 'users',
@@ -106,6 +114,7 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
     ],
 
     /*

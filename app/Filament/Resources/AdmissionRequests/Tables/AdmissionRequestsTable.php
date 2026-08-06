@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\AdmissionRequests\Tables;
 
-use App\Mail\AdmissionApprovedMail;  
+use App\Mail\AdmissionApprovedMail;
 use App\Models\Student;
 use App\Models\User;
 use Filament\Actions\Action;
@@ -15,7 +15,7 @@ use Filament\Tables\Table;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
+
 
 class AdmissionRequestsTable
 {
@@ -42,7 +42,7 @@ class AdmissionRequestsTable
                 $user = User::create([
                     'name' => $record->name,
                     'email' => $record->email,
-                    'password' =>  $plainPassword,
+                    'password' =>  Hash::make($plainPassword),
                     'role' => 'student',
                 ]);
 
@@ -54,6 +54,7 @@ class AdmissionRequestsTable
                 // Create Student profile
                 Student::create([
                     'user_id' => $user->id,
+                    'school_id' => $record->school_id,
                     'admission_no' => 'ADM-' . date('Y') . '-' . str_pad($record->id, 4, '0', STR_PAD_LEFT),
                     'guardian_name' => $record->guardian_name,
                     'gender' => $record->gender,
@@ -64,7 +65,10 @@ class AdmissionRequestsTable
                 ]);
 
                 // Delete admission request after successful approval
-                $record->delete();
+                $record->update([
+                    'status' => 'approved',
+                   
+                ]);
             });
 
 

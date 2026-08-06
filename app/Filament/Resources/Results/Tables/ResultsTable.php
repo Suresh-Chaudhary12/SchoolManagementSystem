@@ -14,6 +14,11 @@ class ResultsTable
     {
         return $table
             ->columns([
+                TextColumn::make('examSubject.exam.exam_name')
+                    ->label('Exam')
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('examSubject.subject.subject_name')
                     ->label('Subject')
                     ->searchable()
@@ -49,7 +54,7 @@ class ResultsTable
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteBulkAction::make(),   
+                DeleteBulkAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

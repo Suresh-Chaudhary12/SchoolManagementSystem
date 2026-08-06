@@ -38,4 +38,12 @@ class ExamSubject extends Model
     {
         return $this->belongsTo(School::class);
     }
+    protected static function booted(): void
+{
+    static::creating(function ($examSubject) {
+        if (auth()->check() && empty($examSubject->school_id)) {
+            $examSubject->school_id = auth()->user()->school_id;
+        }
+    });
+}
 }

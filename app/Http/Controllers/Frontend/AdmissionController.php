@@ -8,8 +8,8 @@ use App\Models\AdmissionRequest;
 use App\Models\School;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Log;
 
 class AdmissionController extends Controller
 {
@@ -63,11 +63,14 @@ class AdmissionController extends Controller
 
             // Create the admission request
             $admissionRequest = AdmissionRequest::create($validated);
+            $school = School::find($validated['school_id']);
 
             // Send email notification to admin
-            Mail::to('sureshchy796@gmail.com')->send(
-                new NewAdmissionRequestMail($admissionRequest)
-            );
+      if ($admissionRequest->school && $admissionRequest->school->email) {
+    Mail::to($admissionRequest->school->email)->send(
+        new NewAdmissionRequestMail($admissionRequest)
+    );
+}
 
             // Get school name for success message
             $schoolName = $admissionRequest->school ? $admissionRequest->school->name : '';
