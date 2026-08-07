@@ -49,10 +49,16 @@ Route::get('/timetable', [StudentController::class, 'timetable'])->name('timetab
 });
 
 
-Route::middleware(['auth:student', 'teacher'])->prefix('teacher')->name('teacher.')->group(function () {
+Route::middleware(['auth','teacher'])->prefix('teacher')->name('teacher.')->group(function () {
     // Teacher Dashboard
     Route::get('/dashboard', [TeacherController::class, 'dashboard'])
         ->name('dashboard');
     Route::get('/profile', [TeacherController::class, 'profile'])
         ->name('profile');
+         Route::get('/attendance', [TeacherController::class, 'attendance'])->name('attendance');
+        Route::get('/subjects', [TeacherController::class, 'subjects'])->name('subjects');
+        Route::get('/results', [TeacherController::class, 'results'])->name('results');
+        Route::get('/exams', [TeacherController::class, 'exams'])->name('exams');
+        Route::get('/fees', [TeacherController::class, 'fees'])->name('fees');
+        Route::get('/notices', [TeacherController::class, 'notices'])->name('notices');
 });

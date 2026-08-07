@@ -26,7 +26,7 @@ class AuthController extends Controller
         $remember = $request->boolean('remember');
 
         // Attempt login
-        if (!Auth::guard('student')->attempt($credentials, $remember)) {
+        if (!Auth::attempt($credentials, $remember)) {
             return back()
                 ->withErrors([
                     'email' => 'Invalid email or password.',
@@ -36,7 +36,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        $user = Auth::guard('student')->user();
+        $user = Auth::user();
 
 
         // Admin login not allowed from frontend

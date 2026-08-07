@@ -2,6 +2,14 @@
 
 namespace App\Providers\Filament;
 
+
+use App\Filament\Widgets\AdminStats;
+use App\Filament\Widgets\FeeCollectionChart;
+use App\Filament\Widgets\LatestNotices;
+use App\Filament\Widgets\PendingAdmissionRequests;
+use App\Filament\Widgets\RecentStudents;
+use App\Filament\Widgets\StudentRegistrationChart;
+use App\Filament\Widgets\TodayAttendance;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -50,9 +58,18 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
+
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
+                AdminStats::class,
+                TodayAttendance::class,
+                StudentRegistrationChart::class,
+                FeeCollectionChart::class,
+                RecentStudents::class,
+               LatestNotices::class,
+               PendingAdmissionRequests::class,
+ 
                 // AccountWidget::class,
                 // FilamentInfoWidget::class,
             ])

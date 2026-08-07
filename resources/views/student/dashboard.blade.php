@@ -1,8 +1,4 @@
-@extends('layouts.student')
-
-@section('title', 'Dashboard')
-
-@section('content')
+<x-layouts.student title="Dashboard">
 
     @if(isset($enrollmentPending) && $enrollmentPending)
     <div class="mb-6 rounded-lg border border-yellow-300 bg-yellow-50 p-4">
@@ -193,7 +189,7 @@
                         <div class="text-2xl mb-1 group-hover:scale-110 transition">📅</div>
                         <p class="text-xs font-medium text-orange-700">Exams</p>
                     </a>
-                  
+
                     <a href="{{ route('student.fees') }}"
                         class="bg-red-50 hover:bg-red-100 p-3 rounded-xl text-center transition-all duration-200 group hover:scale-105">
                         <div class="text-2xl mb-1 group-hover:scale-110 transition">💰</div>
@@ -339,4 +335,6 @@
             @endif
         </div>
     </div>
-@endsection
+
+
+</x-layouts.student>

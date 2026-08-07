@@ -9,9 +9,7 @@ use App\Models\TeacherAssignment;
 
 class TeacherController extends Controller
 {
-    /**
-     * Show the teacher dashboard
-     */
+
     public function dashboard()
     {
         $teacher = auth()->user()->teacher()->with(['user', 'school'])->first();
@@ -46,9 +44,8 @@ class TeacherController extends Controller
         ]);
     }
 
-    /**
-     * Show the teacher profile
-     */
+
+   
     public function profile()
     {
         return view('teacher.profile');
