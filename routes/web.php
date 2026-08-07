@@ -4,6 +4,7 @@ use App\Http\Controllers\Frontend\AdmissionController;
 use App\Http\Controllers\Frontend\AuthController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\StudentController;
+use App\Http\Controllers\Frontend\TeacherController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -48,3 +49,10 @@ Route::get('/timetable', [StudentController::class, 'timetable'])->name('timetab
 });
 
 
+Route::middleware(['auth:student', 'teacher'])->prefix('teacher')->name('teacher.')->group(function () {
+    // Teacher Dashboard
+    Route::get('/dashboard', [TeacherController::class, 'dashboard'])
+        ->name('dashboard');
+    Route::get('/profile', [TeacherController::class, 'profile'])
+        ->name('profile');
+});
