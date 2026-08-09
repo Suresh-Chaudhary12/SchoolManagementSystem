@@ -18,14 +18,17 @@ class StudentController extends Controller
      */
     public function dashboard()
     {
-          $student = auth()->user()->student()->with([
+        
+        $user = auth('student')->user();
+        
+
+    if (!$user) {
+        return redirect()->route('login');
+    }
+          $student = $user->student()->with([
         'user',
         'school',
-        'results.examSubject.subject',
-        'results.examSubject.exam',
-        'fees',
-        'enrollments.section.schoolClass',
-        'enrollments.academicYear',
+       
     ])->first();
 
         if (!$student) {
@@ -41,17 +44,12 @@ class StudentController extends Controller
         'enrollment' => null,
         'enrollmentPending' => true,
 
-        'attendancePercentage' => 0,
-        'presentDays' => 0,
-        'absentDays' => 0,
-
+        
         'results' => collect(),
         'notices' => Notice::latest()->take(5)->get(),
         'upcomingExams' => collect(),
 
-        'totalFees' => 0,
-        'paidFees' => 0,
-        'dueFees' => 0,
+       
     ]);
 }
 

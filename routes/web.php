@@ -34,6 +34,17 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
+Route::get('/forgot-password', [AuthController::class, 'showForgetPasswordForm'])
+    ->name('password.request');
+
+Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])
+    ->name('password.email');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm'])
+    ->name('password.reset');
+
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    ->name('password.update');
+
 
 
 Route::middleware(['auth:student'])->prefix('student')->name('student.')->group(function () {
@@ -49,7 +60,7 @@ Route::get('/timetable', [StudentController::class, 'timetable'])->name('timetab
 });
 
 
-Route::middleware(['auth','teacher'])->prefix('teacher')->name('teacher.')->group(function () {
+Route::middleware(['auth:teacher'])->prefix('teacher')->name('teacher.')->group(function () {
     // Teacher Dashboard
     Route::get('/dashboard', [TeacherController::class, 'dashboard'])
         ->name('dashboard');

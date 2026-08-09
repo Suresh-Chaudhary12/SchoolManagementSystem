@@ -10,7 +10,7 @@
             Please log in again after some time. If the issue persists, kindly contact your school.
         </p>
     </div>
-@endif
+@else
     <!-- Welcome Section -->
     <div class="mb-8">
         <div
@@ -248,7 +248,7 @@
                 <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
                     @foreach ($upcomingExams as $exam)
                         <div
-                            class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-all duration-200">
+                             class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-all duration-200">
                             <div>
                                 <p class="font-medium text-gray-800">{{ $exam->title ?? 'Untitled Exam' }}</p>
                                 <p class="text-xs text-gray-500">
@@ -335,6 +335,6 @@
             @endif
         </div>
     </div>
-
+@endif
 
 </x-layouts.student>
