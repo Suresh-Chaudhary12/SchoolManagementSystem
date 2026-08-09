@@ -41,15 +41,20 @@ class AdminPanelProvider extends PanelProvider
 
             ->passwordReset()
             ->profile()
-            ->brandName('School Management System')
-             ->navigationGroups([
-            '📚 Academic',
-            '📚 Attendance',
-            '👨‍🏫 Staff',
-            '📝 Examination',
-            '💰 Finance',
-            '⚙ Settings',
-        ])
+            ->brandName(
+    fn () =>
+        'School Management System - ' .
+        (auth()->user()?->school?->name ?? 'School')
+)
+
+            ->navigationGroups([
+                '📚 Academic',
+                '📚 Attendance',
+                '👨‍🏫 Staff',
+                '📝 Examination',
+                '💰 Finance',
+                '⚙ Settings',
+            ])
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -67,9 +72,9 @@ class AdminPanelProvider extends PanelProvider
                 StudentRegistrationChart::class,
                 FeeCollectionChart::class,
                 RecentStudents::class,
-               LatestNotices::class,
-               PendingAdmissionRequests::class,
- 
+                LatestNotices::class,
+                PendingAdmissionRequests::class,
+
                 // AccountWidget::class,
                 // FilamentInfoWidget::class,
             ])

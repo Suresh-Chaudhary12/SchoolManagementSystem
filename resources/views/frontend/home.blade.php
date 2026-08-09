@@ -46,7 +46,7 @@
                         </a>
                     </div>
 
-                    
+
                 </div>
 
                 <!-- Right Content - School Illustration -->
@@ -138,17 +138,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-                        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="text-2xl font-bold text-gray-900">{{ $activeUsers ?? 0 }}</p>
-                        <p class="text-sm text-gray-500">Active Users</p>
-                    </div>
-                </div>
+         
             </div>
         </div>
     </section>
@@ -506,7 +496,7 @@
                     <div class="text-white/80 text-sm">🏫 {{ $totalSchools ?? 0 }} Schools</div>
                     <div class="text-white/80 text-sm">👨‍🎓 {{ $totalStudents ?? 0 }} Students</div>
                     <div class="text-white/80 text-sm">👩‍🏫 {{ $totalTeachers ?? 0 }} Teachers</div>
-                    <div class="text-white/80 text-sm">👥 {{ $activeUsers ?? 0 }} Active Users</div>
+
                 </div>
             </div>
         </div>
