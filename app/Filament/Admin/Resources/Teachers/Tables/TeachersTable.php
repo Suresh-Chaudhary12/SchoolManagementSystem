@@ -23,20 +23,6 @@ class TeachersTable
                 TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
-<<<<<<< HEAD:app/Filament/Admin/Resources/Teachers/Tables/TeachersTable.php
-=======
-
-
-                ImageColumn::make('user.profile_photo')
-                    ->label('Photo')
-                    ->circular(),
-                TextColumn::make('user.name')
-                    ->label('Teacher')
-                    ->searchable(),
-                TextColumn::make('user.email')
-                    ->label('Email')
-                    ->searchable(),
->>>>>>> 791f015bfeef9d722d71a9e717da6a93fea93519:app/Filament/Resources/Teachers/Tables/TeachersTable.php
                 TextColumn::make('phone')
                     ->searchable(),
                 TextColumn::make('qualification')

@@ -14,21 +14,14 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use UnitEnum;
 
 class TeacherResource extends Resource
 {
     protected static ?string $model = Teacher::class;
 
-<<<<<<< HEAD:app/Filament/Admin/Resources/Teachers/TeacherResource.php
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'phpne';
-=======
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
-    protected static string|UnitEnum|null $navigationGroup = '👨‍🏫 Staff';
-protected static ?int $navigationSort = 1;
->>>>>>> 791f015bfeef9d722d71a9e717da6a93fea93519:app/Filament/Resources/Teachers/TeacherResource.php
 
     public static function form(Schema $schema): Schema
     {
@@ -57,5 +50,5 @@ protected static ?int $navigationSort = 1;
     }
 
         use BelongsToSchool;
-    
+
 }
