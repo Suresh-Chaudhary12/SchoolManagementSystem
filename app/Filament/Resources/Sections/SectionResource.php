@@ -8,18 +8,22 @@ use App\Filament\Resources\Sections\Pages\ListSections;
 use App\Filament\Resources\Sections\Schemas\SectionForm;
 use App\Filament\Resources\Sections\Tables\SectionsTable;
 use App\Models\Section;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class SectionResource extends Resource
 {
     protected static ?string $model = Section::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|UnitEnum|null $navigationGroup = '📚 Academic';
 
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleGroup;
+    protected static ?int $navigationSort = 3;
     public static function form(Schema $schema): Schema
     {
         return SectionForm::configure($schema);
@@ -45,4 +49,7 @@ class SectionResource extends Resource
             'edit' => EditSection::route('/{record}/edit'),
         ];
     }
+  
+        use BelongsToSchool;
+
 }

@@ -25,9 +25,6 @@ class TeacherForm
                             ->email()
                             ->required(),
 
-                        TextInput::make('password')
-                            ->password()
-                            ->required(),
 
                         FileUpload::make('profile_photo')
                             ->label('Profile Photo')

@@ -12,6 +12,7 @@ class ExamSubject extends Model
         'teacher_id',
         'full_marks',
         'pass_marks',
+        'school_id',
     ];
 
     public function exam()
@@ -33,4 +34,16 @@ class ExamSubject extends Model
     {
         return $this->hasMany(Result::class);
     }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
+    protected static function booted(): void
+{
+    static::creating(function ($examSubject) {
+        if (auth()->check() && empty($examSubject->school_id)) {
+            $examSubject->school_id = auth()->user()->school_id;
+        }
+    });
+}
 }

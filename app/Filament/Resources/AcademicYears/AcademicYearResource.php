@@ -13,12 +13,19 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use App\Traits\BelongsToSchool;
+use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class AcademicYearResource extends Resource
 {
     protected static ?string $model = AcademicYear::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|UnitEnum|null $navigationGroup = '⚙ Settings';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {
@@ -37,6 +44,11 @@ class AcademicYearResource extends Resource
         ];
     }
 
+
+
+
+
+
     public static function getPages(): array
     {
         return [
@@ -45,4 +57,7 @@ class AcademicYearResource extends Resource
             'edit' => EditAcademicYear::route('/{record}/edit'),
         ];
     }
+
+    use BelongsToSchool;
+
 }

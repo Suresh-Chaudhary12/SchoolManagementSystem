@@ -10,6 +10,7 @@ class TeacherAssignment extends Model
         'teacher_id',
         'subject_id',
         'section_id',
+        'school_id',
         'academic_year_id',
     ];
 
@@ -17,7 +18,10 @@ class TeacherAssignment extends Model
     {
         return $this->belongsTo(Teacher::class);
     }
-
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
     public function subject()
     {
         return $this->belongsTo(Subject::class);

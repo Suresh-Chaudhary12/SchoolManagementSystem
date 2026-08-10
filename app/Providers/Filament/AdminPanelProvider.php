@@ -2,6 +2,14 @@
 
 namespace App\Providers\Filament;
 
+
+use App\Filament\Widgets\AdminStats;
+use App\Filament\Widgets\FeeCollectionChart;
+use App\Filament\Widgets\LatestNotices;
+use App\Filament\Widgets\PendingAdmissionRequests;
+use App\Filament\Widgets\RecentStudents;
+use App\Filament\Widgets\StudentRegistrationChart;
+use App\Filament\Widgets\TodayAttendance;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -26,18 +34,48 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->id('admin')
             ->path('admin')
+            ->authGuard('admin')
+            ->login()
+            ->registration()
+
+            ->passwordReset()
+            ->profile()
+            ->brandName(
+    fn () =>
+        'School Management System - ' .
+        (auth()->user()?->school?->name ?? 'School')
+)
+
+            ->navigationGroups([
+                '📚 Academic',
+                '📚 Attendance',
+                '👨‍🏫 Staff',
+                '📝 Examination',
+                '💰 Finance',
+                '⚙ Settings',
+            ])
             ->colors([
                 'primary' => Color::Amber,
             ])
-            ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
-            ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
+
+            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
+            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
+
             ])
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\Filament\Admin\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+                AdminStats::class,
+                TodayAttendance::class,
+                StudentRegistrationChart::class,
+                FeeCollectionChart::class,
+                RecentStudents::class,
+                LatestNotices::class,
+                PendingAdmissionRequests::class,
+
+                // AccountWidget::class,
+                // FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

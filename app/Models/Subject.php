@@ -2,12 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Subject extends Model
 {
+
+    use HasFactory;
+
     protected $fillable = [
         'subject_name',
+        'school_id',
         'code',
     ];
 
@@ -20,19 +25,18 @@ class Subject extends Model
         return $this->belongsToMany(SchoolClass::class);
     }
 
-    public function subjectTeachers()
+    public function enrollments()
     {
-        return $this->belongsToMany(SubjectTeacher::class);
+        return $this->belongsToMany(Enrollment::class, 'enrollment_subjects');
     }
     public function Teachers()
     {
-        return $this->belongsToMany(Teacher::class,'subject_teacher');
+        return $this->belongsToMany(Teacher::class, 'subject_teachers');
     }
 
-
-    public function attendance()
+    public function school()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->belongsTo(School::class);
     }
 
     public function examSubjects()

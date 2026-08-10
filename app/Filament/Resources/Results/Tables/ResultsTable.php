@@ -14,18 +14,31 @@ class ResultsTable
     {
         return $table
             ->columns([
-                TextColumn::make('exam_subject_id')
-                    ->numeric()
+                TextColumn::make('examSubject.exam.exam_name')
+                    ->label('Exam')
+                    ->searchable()
                     ->sortable(),
-                TextColumn::make('student_id')
-                    ->numeric()
+
+                TextColumn::make('examSubject.subject.subject_name')
+                    ->label('Subject')
+                    ->searchable()
                     ->sortable(),
+
+                TextColumn::make('student.user.name')
+                    ->label('Student')
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('mark_obtained')
+                    ->label('Marks')
                     ->numeric()
                     ->sortable(),
+
                 TextColumn::make('grade')
+                    ->sortable()
                     ->searchable(),
                 TextColumn::make('remarks')
+                    ->sortable()
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -41,6 +54,7 @@ class ResultsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteBulkAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

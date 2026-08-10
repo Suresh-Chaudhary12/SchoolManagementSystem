@@ -8,17 +8,23 @@ use App\Filament\Resources\Enrollments\Pages\ListEnrollments;
 use App\Filament\Resources\Enrollments\Schemas\EnrollmentForm;
 use App\Filament\Resources\Enrollments\Tables\EnrollmentsTable;
 use App\Models\Enrollment;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class EnrollmentResource extends Resource
 {
     protected static ?string $model = Enrollment::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+  protected static string|UnitEnum|null $navigationGroup = '📚 Academic';
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
+
+
+protected static ?int $navigationSort = 5;
 
     public static function form(Schema $schema): Schema
     {
@@ -44,5 +50,9 @@ class EnrollmentResource extends Resource
             'create' => CreateEnrollment::route('/create'),
             'edit' => EditEnrollment::route('/{record}/edit'),
         ];
+
     }
+  
+        use BelongsToSchool;
+
 }

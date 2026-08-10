@@ -2,16 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'admission_no',
         'guardian_name',
         'gender',
         'address',
+        'phone',
+        'school_id',
         'dob',
         'guardian_contact',
         'status',
@@ -35,5 +40,16 @@ class Student extends Model
     public function fees()
     {
         return $this->hasMany(Fee::class);
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::deleting(function ($student) {
+            $student->user?->delete();
+        });
     }
 }

@@ -9,17 +9,23 @@ use App\Filament\Resources\Exams\RelationManagers\ExamSubjectsRelationManager;
 use App\Filament\Resources\Exams\Schemas\ExamForm;
 use App\Filament\Resources\Exams\Tables\ExamsTable;
 use App\Models\Exam;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ExamResource extends Resource
 {
     protected static ?string $model = Exam::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+   protected static string|UnitEnum|null $navigationGroup = '📝 Examination';
+
+protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
+
+protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {
@@ -46,4 +52,7 @@ class ExamResource extends Resource
             'edit' => EditExam::route('/{record}/edit'),
         ];
     }
+
+        use BelongsToSchool;
+  
 }

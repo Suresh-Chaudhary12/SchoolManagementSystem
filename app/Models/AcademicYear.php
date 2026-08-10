@@ -8,6 +8,7 @@ class AcademicYear extends Model
 {
     protected $fillable = [
         'name',
+        'school_id',
         'start_date',
         'end_date',
         'is_active',
@@ -21,6 +22,12 @@ class AcademicYear extends Model
     {
         return $this->hasMany(Exam::class);
     }
-
-    
+    public function academicYears()
+    {
+        return $this->hasMany(AcademicYear::class);
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

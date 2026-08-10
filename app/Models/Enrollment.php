@@ -11,9 +11,11 @@ class Enrollment extends Model
      protected $fillable = [
         'student_id',
         'section_id',
+
         'academic_year_id',
         'roll_no',
         'status',
+        'school_id',
     ];
 
     public function student()
@@ -31,13 +33,14 @@ class Enrollment extends Model
         return $this->belongsTo(AcademicYear::class);
     }
 
-    public function attendances()
+    public function studentAttendances()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->hasMany(StudentAttendance::class);
     }
 
-    public function schoolClass()
-{
-    return $this->belongsTo(SchoolClass::class);
-}
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
+    
 }

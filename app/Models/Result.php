@@ -11,6 +11,8 @@ class Result extends Model
         'student_id',
         'mark_obtained',
         'grade',
+        'school_id',
+        'remarks',
     ];
 
     public function examSubject()
@@ -21,5 +23,9 @@ class Result extends Model
     public function student()
     {
         return $this->belongsTo(Student::class);
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
     }
 }

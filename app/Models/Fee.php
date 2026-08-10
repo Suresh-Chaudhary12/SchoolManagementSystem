@@ -10,6 +10,7 @@ class Fee extends Model
         'student_id',
         'fee_type',
         'amount',
+        'school_id',
         'due_date',
         'paid_status',
         'payment_type',
@@ -20,5 +21,9 @@ class Fee extends Model
     public function student()
     {
         return $this->belongsTo(Student::class);
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
     }
 }

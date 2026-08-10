@@ -12,6 +12,7 @@ class Exam extends Model
         'academic_year_id',
         'start_date',
         'end_date',
+        'school_id',
     ];
 
 
@@ -28,5 +29,9 @@ class Exam extends Model
     public function examSubjects()
     {
         return $this->hasMany(ExamSubject::class);
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
     }
 }
