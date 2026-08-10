@@ -43,25 +43,25 @@ return [
             'provider' => 'users',
         ],
 
-         'student' => [
-        'driver' => 'session',
-        'provider' => 'users',
-    ],
-     'teacher' => [
-        'driver' => 'session',
-        'provider' => 'users',
-    ],
+        'student' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
+        'teacher' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
 
-    'admin' => [
-        'driver' => 'session',
-        'provider' => 'users',
-    ],
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
 
-    'super_admin' => [
-        'driver' => 'session',
-        'provider' => 'users',
+        'super_admin' => [
+            'driver' => 'session',
+            'provider' => 'users',
 
-    ],
+        ],
     ],
     /*
     |--------------------------------------------------------------------------
