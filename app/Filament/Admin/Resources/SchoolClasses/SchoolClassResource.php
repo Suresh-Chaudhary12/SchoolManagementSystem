@@ -8,6 +8,7 @@ use App\Filament\Admin\Resources\SchoolClasses\Pages\ListSchoolClasses;
 use App\Filament\Admin\Resources\SchoolClasses\Schemas\SchoolClassForm;
 use App\Filament\Admin\Resources\SchoolClasses\Tables\SchoolClassesTable;
 use App\Models\SchoolClass;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -19,9 +20,9 @@ class SchoolClassResource extends Resource
 {
     protected static ?string $model = SchoolClass::class;
 
-    protected static string|UnitEnum|null $navigationGroup = '📚 Academic';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice;
+    protected static string|UnitEnum|null $navigationGroup = '📚 Academic';
 
        protected static ?int $navigationSort = 2;
 
@@ -51,4 +52,6 @@ class SchoolClassResource extends Resource
             'edit' => EditSchoolClass::route('/{record}/edit'),
         ];
     }
+    use BelongsToSchool;
+
 }

@@ -9,11 +9,18 @@ class Notice extends Model
     protected $fillable = [
         'title',
         'content',
-        'posted_by_user_id',
+        'posted_by',
+        'posted_date',
+        'description',
+        'school_id',
     ];
 
     public function postedBy()
     {
-        return $this->belongsTo(User::class, 'posted_by_user_id');
+        return $this->belongsTo(User::class, 'posted_by');
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
     }
 }

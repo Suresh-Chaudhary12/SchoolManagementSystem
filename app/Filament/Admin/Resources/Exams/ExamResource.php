@@ -8,6 +8,7 @@ use App\Filament\Admin\Resources\Exams\Pages\ListExams;
 use App\Filament\Admin\Resources\Exams\Schemas\ExamForm;
 use App\Filament\Admin\Resources\Exams\Tables\ExamsTable;
 use App\Models\Exam;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -52,4 +53,7 @@ protected static ?int $navigationSort = 1;
             'edit' => EditExam::route('/{record}/edit'),
         ];
     }
+
+        use BelongsToSchool;
+  
 }

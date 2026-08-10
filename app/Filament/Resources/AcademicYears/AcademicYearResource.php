@@ -13,6 +13,8 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use App\Traits\BelongsToSchool;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 class AcademicYearResource extends Resource
@@ -42,6 +44,11 @@ class AcademicYearResource extends Resource
         ];
     }
 
+
+
+
+
+
     public static function getPages(): array
     {
         return [
@@ -50,4 +57,7 @@ class AcademicYearResource extends Resource
             'edit' => EditAcademicYear::route('/{record}/edit'),
         ];
     }
+
+    use BelongsToSchool;
+
 }

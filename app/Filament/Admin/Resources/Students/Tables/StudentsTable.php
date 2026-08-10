@@ -14,9 +14,25 @@ class StudentsTable
     {
         return $table
             ->columns([
+                TextColumn::make('sn')
+                    ->label('S.N.')
+                    ->rowIndex(),
                 TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
+<<<<<<< HEAD:app/Filament/Admin/Resources/Students/Tables/StudentsTable.php
+=======
+                TextColumn::make('user.name')
+                    ->label('Student Name')
+                    ->searchable(),
+                TextColumn::make('user.email')
+                    ->label('Email')
+                    ->searchable(),
+                ImageColumn::make('user.profile_photo')
+                    ->label('Photo')
+                    ->disk('public')
+                    ->circular(),
+>>>>>>> 791f015bfeef9d722d71a9e717da6a93fea93519:app/Filament/Resources/Students/Tables/StudentsTable.php
                 TextColumn::make('admission_no')
                     ->searchable(),
                 TextColumn::make('gender')

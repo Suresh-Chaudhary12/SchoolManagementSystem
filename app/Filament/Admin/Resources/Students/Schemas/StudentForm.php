@@ -3,8 +3,10 @@
 namespace App\Filament\Admin\Resources\Students\Schemas;
 
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class StudentForm
@@ -13,9 +15,11 @@ class StudentForm
     {
         return $schema
             ->components([
-                TextInput::make('user_id')
-                    ->required()
-                    ->numeric(),
+                Select::make('user_id')
+                    ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
                 TextInput::make('admission_no')
                     ->default(null),
                 Select::make('gender')
@@ -32,6 +36,17 @@ class StudentForm
                     ->options(['active' => 'Active', 'inactive' => 'Inactive', 'graduated' => 'Graduated'])
                     ->default('active')
                     ->required(),
+
+
+                Section::make('User Information')
+                    ->relationship('user')
+                    ->schema([
+                        FileUpload::make('profile_photo')
+                            ->label('Profile Photo')
+                            ->image()
+                            ->disk('public')
+                            ->directory('profile-photos'),
+                    ]),
             ]);
     }
 }

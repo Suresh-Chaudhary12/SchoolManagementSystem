@@ -15,6 +15,8 @@ class Student extends Model
         'guardian_name',
         'gender',
         'address',
+        'phone',
+        'school_id',
         'dob',
         'guardian_contact',
         'status',
@@ -39,23 +41,15 @@ class Student extends Model
     {
         return $this->hasMany(Fee::class);
     }
-
-
-      protected static function booted()
+    public function school()
     {
-        static::creating(function ($student) {
+        return $this->belongsTo(School::class);
+    }
 
-            if (empty($student->admission_no)) {
-
-                $lastStudent = Student::latest('id')->first();
-
-                $nextNumber = $lastStudent
-                    ? ((int) substr($lastStudent->admission_no, -4)) + 1
-                    : 1;
-
-                $student->admission_no =
-                    'ADM-' . date('Y') . '-' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
-            }
+    protected static function booted(): void
+    {
+        static::deleting(function ($student) {
+            $student->user?->delete();
         });
     }
 }

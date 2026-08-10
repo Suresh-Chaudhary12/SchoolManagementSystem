@@ -12,6 +12,7 @@ class Subject extends Model
 
     protected $fillable = [
         'subject_name',
+        'school_id',
         'code',
     ];
 
@@ -24,19 +25,18 @@ class Subject extends Model
         return $this->belongsToMany(SchoolClass::class);
     }
 
-    public function subjectTeachers()
+    public function enrollments()
     {
-        return $this->hasMany(SubjectTeacher::class);
+        return $this->belongsToMany(Enrollment::class, 'enrollment_subjects');
     }
     public function Teachers()
     {
         return $this->belongsToMany(Teacher::class, 'subject_teachers');
     }
 
-
-    public function attendance()
+    public function school()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->belongsTo(School::class);
     }
 
     public function examSubjects()

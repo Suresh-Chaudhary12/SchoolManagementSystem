@@ -12,11 +12,13 @@
 
 </head>
 <body>
-    
+
     <x-frontend-header/>
     <main>
         {{$slot}}
     </main>
+    <x-frontend-footer/>
+  @stack('scripts')
 
 </body>
 </html>

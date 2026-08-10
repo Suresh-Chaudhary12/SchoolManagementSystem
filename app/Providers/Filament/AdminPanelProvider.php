@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+
+
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -9,7 +11,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -26,8 +27,28 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->id('admin')
             ->path('admin')
+            ->authGuard('admin')
             ->login()
             ->registration()
+
+
+
+            ->passwordReset()
+            ->profile()
+            ->brandName(
+    fn () =>
+        'School Management System - ' .
+        (auth()->user()?->school?->name ?? 'School')
+)
+
+            ->navigationGroups([
+                '📚 Academic',
+                '📚 Attendance',
+                '👨‍🏫 Staff',
+                '📝 Examination',
+                '💰 Finance',
+                '⚙ Settings',
+            ])
             ->colors([
                 'primary' => "rgb(134, 40, 160)",
             ])
@@ -35,6 +56,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
             ->pages([
                 Dashboard::class,
+
             ])
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\Filament\Admin\Widgets')
             ->widgets([

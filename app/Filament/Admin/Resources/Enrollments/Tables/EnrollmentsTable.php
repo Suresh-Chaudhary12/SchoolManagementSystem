@@ -14,7 +14,27 @@ class EnrollmentsTable
     {
         return $table
             ->columns([
+<<<<<<< HEAD:app/Filament/Admin/Resources/Enrollments/Tables/EnrollmentsTable.php
                 TextColumn::make('student_id')
+=======
+                TextColumn::make('examSubject.exam.exam_name')
+                    ->label('Exam')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('examSubject.subject.subject_name')
+                    ->label('Subject')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('student.user.name')
+                    ->label('Student')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('mark_obtained')
+                    ->label('Marks')
+>>>>>>> 791f015bfeef9d722d71a9e717da6a93fea93519:app/Filament/Resources/Results/Tables/ResultsTable.php
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('section_id')

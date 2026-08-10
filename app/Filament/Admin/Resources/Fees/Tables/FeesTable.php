@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\Fees\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -14,28 +15,57 @@ class FeesTable
     {
         return $table
             ->columns([
-                TextColumn::make('student_id')
-                    ->numeric()
+
+                TextColumn::make('student.admission_no')
+                    ->label('Admission No')
+                    ->searchable()
                     ->sortable(),
+
+                TextColumn::make('student.user.name')
+                    ->label('Student Name')
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('fee_type')
-                    ->searchable(),
+                    ->badge()
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('amount')
-                    ->numeric()
+                    ->label('Amount')
+                    ->money('NPR')
                     ->sortable(),
+
                 TextColumn::make('due_date')
-                    ->date()
+                    ->label('Due Date')
+                    ->date('d M Y')
                     ->sortable(),
+
                 TextColumn::make('paid_status')
-                    ->badge(),
+                    ->badge()
+                    ->colors([
+                        'danger' => 'unpaid',
+                        'warning' => 'partial',
+                        'success' => 'paid',
+                    ]),
+
                 TextColumn::make('payment_type')
-                    ->badge(),
+                    ->badge()
+                    ->colors([
+                        'gray' => 'cash',
+                        'success' => 'khalti',
+                        'primary' => 'esewa',
+                        'info' => 'bank',
+                    ]),
+
                 TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
+                    ->label('Created')
+                    ->since()
                     ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
+                    ->label('Updated')
+                    ->since()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
@@ -43,6 +73,7 @@ class FeesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

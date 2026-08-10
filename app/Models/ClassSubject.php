@@ -9,6 +9,7 @@ class ClassSubject extends Model
      protected $fillable = [
         'school_class_id',
         'subject_id',
+        'school_id',
     ];
     public function schoolClass()
     {
@@ -18,5 +19,9 @@ class ClassSubject extends Model
     public function subject()
     {
         return $this->belongsTo(Subject::class);
+    }
+    public function school()
+    {
+        return $this->belongsTo(School::class);
     }
 }

@@ -8,6 +8,7 @@ use App\Filament\Admin\Resources\Sections\Pages\ListSections;
 use App\Filament\Admin\Resources\Sections\Schemas\SectionForm;
 use App\Filament\Admin\Resources\Sections\Tables\SectionsTable;
 use App\Models\Section;
+use App\Traits\BelongsToSchool;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -48,4 +49,7 @@ class SectionResource extends Resource
             'edit' => EditSection::route('/{record}/edit'),
         ];
     }
+  
+        use BelongsToSchool;
+
 }
