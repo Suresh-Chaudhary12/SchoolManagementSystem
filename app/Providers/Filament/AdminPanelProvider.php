@@ -3,7 +3,13 @@
 namespace App\Providers\Filament;
 
 
-
+use App\Filament\Widgets\AdminStats;
+use App\Filament\Widgets\FeeCollectionChart;
+use App\Filament\Widgets\LatestNotices;
+use App\Filament\Widgets\PendingAdmissionRequests;
+use App\Filament\Widgets\RecentStudents;
+use App\Filament\Widgets\StudentRegistrationChart;
+use App\Filament\Widgets\TodayAttendance;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -11,6 +17,7 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -31,8 +38,6 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->registration()
 
-
-
             ->passwordReset()
             ->profile()
             ->brandName(
@@ -50,7 +55,7 @@ class AdminPanelProvider extends PanelProvider
                 '⚙ Settings',
             ])
             ->colors([
-                'primary' => "rgb(134, 40, 160)",
+                'primary' => Color::Amber,
             ])
 
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
@@ -61,6 +66,14 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\Filament\Admin\Widgets')
             ->widgets([
+                AdminStats::class,
+                TodayAttendance::class,
+                StudentRegistrationChart::class,
+                FeeCollectionChart::class,
+                RecentStudents::class,
+                LatestNotices::class,
+                PendingAdmissionRequests::class,
+
                 // AccountWidget::class,
                 // FilamentInfoWidget::class,
             ])
