@@ -121,6 +121,14 @@ $dueFees = $student->fees()
 
 
     }
+      private function currentStudent()
+    {
+        $student = auth('student')->user()?->student()->with(['user', 'school'])->first();
+
+        abort_unless($student, 404, 'Student profile not found.');
+
+        return $student;
+    }
 
     /**
      * Show the student profile
@@ -189,9 +197,26 @@ public function updatePassword(Request $request)
     /**
      * Show the student attendance
      */
-    public function attendance()
+      public function attendance()
     {
-        return view('student.attendance');
+        $student = $this->currentStudent();
+
+        $enrollment = Enrollment::where('student_id', $student->id)->latest()->first();
+
+        $records = collect();
+        $presentDays = $absentDays = $lateDays = 0;
+
+        if ($enrollment) {
+            $records = StudentAttendance::where('enrollment_id', $enrollment->id)
+                ->latest('date')
+                ->paginate(30);
+
+            $presentDays = StudentAttendance::where('enrollment_id', $enrollment->id)->where('status', 'present')->count();
+            $absentDays = StudentAttendance::where('enrollment_id', $enrollment->id)->where('status', 'absent')->count();
+            $lateDays = StudentAttendance::where('enrollment_id', $enrollment->id)->where('status', 'late')->count();
+        }
+
+        return view('student.attendance', compact('enrollment', 'records', 'presentDays', 'absentDays', 'lateDays'));
     }
 
     /**
@@ -199,7 +224,15 @@ public function updatePassword(Request $request)
      */
     public function results()
     {
-        return view('student.results');
+        $student = $this->currentStudent();
+
+        $results = Result::with(['examSubject.subject', 'examSubject.exam'])
+            ->where('student_id', $student->id)
+            ->latest()
+            ->get()
+            ->groupBy(fn ($result) => $result->examSubject?->exam?->exam_name ?? 'Other');
+
+        return view('student.results', compact('results'));
     }
 
     /**
@@ -207,7 +240,15 @@ public function updatePassword(Request $request)
      */
     public function fees()
     {
-        return view('student.fees');
+        $student = $this->currentStudent();
+
+        $fees = $student->fees()->latest('due_date')->paginate(15);
+
+        $totalFees = $student->fees()->sum('amount');
+        $paidFees = $student->fees()->where('paid_status', 'paid')->sum('amount');
+        $dueFees = $student->fees()->whereIn('paid_status', ['unpaid', 'partial'])->sum('amount');
+
+        return view('student.fees', compact('fees', 'totalFees', 'paidFees', 'dueFees'));
     }
 
     /**
@@ -215,6 +256,28 @@ public function updatePassword(Request $request)
      */
     public function notices()
     {
-        return view('student.notices');
+        $student = $this->currentStudent();
+
+        $notices = Notice::where('school_id', $student->school_id)
+            ->latest('posted_date')
+            ->paginate(15);
+
+        return view('student.notices', compact('notices'));
+    }
+
+    /**
+     * Show the student timetable
+     */
+    public function timetable()
+    {
+        $student = $this->currentStudent();
+
+        $enrollment = Enrollment::with(['section.schoolClass'])
+            ->where('student_id', $student->id)
+            ->latest()
+            ->first();
+
+        return view('student.timetable', compact('enrollment'));
     }
 }
+

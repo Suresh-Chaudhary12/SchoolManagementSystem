@@ -58,9 +58,9 @@ Route::middleware(['auth:student'])->prefix('student')->name('student.')->group(
     Route::get('/results', [StudentController::class, 'results'])->name('results');
     Route::get('/fees', [StudentController::class, 'fees'])->name('fees');
     Route::get('/notices', [StudentController::class, 'notices'])->name('notices');
-
+    Route::patch('/profile/photo', [StudentController::class, 'updateProfilePhoto'])->name('profile.photo.update');
+    Route::patch('/profile/password', [StudentController::class, 'updatePassword'])->name('password.update');
     Route::get('/timetable', [StudentController::class, 'timetable'])->name('timetable');
-
 });
 
 /*
