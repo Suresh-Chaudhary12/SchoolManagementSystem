@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Exam;
+use App\Models\Fee;
 use App\Models\Notice;
 use App\Models\TeacherAssignment;
 
@@ -45,9 +46,37 @@ class TeacherController extends Controller
     }
 
 
-   
-    public function profile()
+
+    /**
+     * Fees for students in this teacher's school (read-only overview).
+     */
+    public function fees()
     {
-        return view('teacher.profile');
+        $teacher = auth()->user()->teacher;
+
+        abort_unless($teacher, 403, 'No teacher profile linked to this account.');
+
+        $fees = Fee::with('student.user')
+            ->where('school_id', $teacher->school_id)
+            ->latest('due_date')
+            ->paginate(15);
+
+        return view('teacher.fees.index', compact('fees'));
+    }
+
+    /**
+     * Notices for this teacher's school.
+     */
+    public function notices()
+    {
+        $teacher = auth()->user()->teacher;
+
+        abort_unless($teacher, 403, 'No teacher profile linked to this account.');
+
+        $notices = Notice::where('school_id', $teacher->school_id)
+            ->latest('posted_date')
+            ->paginate(15);
+
+        return view('teacher.notices.index', compact('notices'));
     }
 }

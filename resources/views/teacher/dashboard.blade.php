@@ -137,17 +137,17 @@
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
                 <h3 class="text-sm font-semibold text-gray-800 mb-3">Quick Actions</h3>
                 <div class="grid grid-cols-3 gap-3">
-                    <a href="{{ route('teacher.attendance') }}"
+                    <a href="{{ route('teacher.attendance.index') }}"
                        class="flex flex-col items-center justify-center p-3 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors border border-blue-100">
                         <span class="text-2xl mb-1">📋</span>
                         <span class="text-xs font-medium text-blue-700">Attendance</span>
                     </a>
-                    <a href="{{ route('teacher.subjects') }}"
+                    <a href="{{ route('teacher.subjects.index') }}"
                        class="flex flex-col items-center justify-center p-3 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors border border-purple-100">
                         <span class="text-2xl mb-1">📚</span>
                         <span class="text-xs font-medium text-purple-700">Subjects</span>
                     </a>
-                    <a href="{{ route('teacher.exams') }}"
+                    <a href="{{ route('teacher.exams.index') }}"
                        class="flex flex-col items-center justify-center p-3 bg-green-50 hover:bg-green-100 rounded-lg transition-colors border border-green-100">
                         <span class="text-2xl mb-1">📝</span>
                         <span class="text-xs font-medium text-green-700">Exams</span>

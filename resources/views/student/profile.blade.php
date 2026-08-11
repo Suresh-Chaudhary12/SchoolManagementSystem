@@ -26,12 +26,7 @@
 
             <div class="relative flex flex-col items-center">
 
-                <form
-                    action="{{ route('student.profile.photo.update') }}"
-                    method="POST"
-                    enctype="multipart/form-data"
-                    id="profilePhotoForm"
-                >
+                <form action="{{ route('student.profile.photo.update') }}"method="POST" enctype="multipart/form-data" id="profilePhotoForm">
                     @csrf
                     @method('PATCH')
 

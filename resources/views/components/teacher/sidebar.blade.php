@@ -80,12 +80,12 @@
         </div>
 
         <!-- Profile -->
-        <a href="{{ route('teacher.profile') }}"
+        <a href="{{ route('teacher.profile.edit') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.profile')
+                  {{ request()->routeIs('teacher.profile.edit')
                       ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
                       : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.profile') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.profile.edit') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -94,12 +94,12 @@
         </a>
 
         <!-- Attendance -->
-        <a href="{{ route('teacher.attendance') }}"
+        <a href="{{ route('teacher.attendance.index') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.attendance')
+                  {{ request()->routeIs('teacher.attendance.index')
                       ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
                       : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.attendance') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.attendance.index') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -108,12 +108,12 @@
         </a>
 
         <!-- Subjects -->
-        <a href="{{ route('teacher.subjects') }}"
+        <a href="{{ route('teacher.subjects.index') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.subjects')
+                  {{ request()->routeIs('teacher.subjects.index')
                       ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
                       : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.subjects') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.subjects.index') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -122,12 +122,12 @@
         </a>
 
         <!-- Results -->
-        <a href="{{ route('teacher.results') }}"
+        <a href="{{ route('teacher.results.index') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.results')
+                  {{ request()->routeIs('teacher.results.index')
                       ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
                       : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.results') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.results.index') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -136,12 +136,12 @@
         </a>
 
         <!-- Exams -->
-        <a href="{{ route('teacher.exams') }}"
+        <a href="{{ route('teacher.exams.index') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.exams')
+                  {{ request()->routeIs('teacher.exams.index')
                       ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
                       : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.exams') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.exams.index') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -155,12 +155,12 @@
         </div>
 
         <!-- Fees -->
-        <a href="{{ route('teacher.fees') }}"
+        <a href="{{ route('teacher.fees.index') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.fees')
+                  {{ request()->routeIs('teacher.fees.index')
                       ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
                       : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.fees') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.fees.index') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -174,12 +174,12 @@
         </div>
 
         <!-- Notices -->
-        <a href="{{ route('teacher.notices') }}"
+        <a href="{{ route('teacher.notices.index') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.notices')
+                  {{ request()->routeIs('teacher.notices.index')
                       ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
                       : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.notices') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.notices.index') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />

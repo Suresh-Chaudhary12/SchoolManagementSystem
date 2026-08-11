@@ -1,14 +1,10 @@
+@props([
+    'title' => 'Student Portal',
+])
+
 @php
     $school = auth()->user()?->student?->school;
 @endphp
-
-<title>{{ $school?->name ?? $title }}</title>
-
-@if ($school?->logo)
-    <link rel="icon" type="image/png" href="{{ asset('storage/' . $school->logo) }}">
-@else
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
-@endif
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,6 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $school?->name ?? $title }}</title>
 
@@ -40,6 +37,8 @@
             </main>
         </div>
     </div>
+
+    @stack('scripts')
 </body>
 
 </html>
