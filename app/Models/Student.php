@@ -15,7 +15,6 @@ class Student extends Model
         'guardian_name',
         'gender',
         'address',
-        'phone',
         'school_id',
         'dob',
         'guardian_contact',

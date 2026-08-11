@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
 use App\Models\Exam;
-
 use App\Models\Notice;
 use App\Models\Result;
-
 use App\Models\StudentAttendance;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Password;
 
 
 class StudentController extends Controller
@@ -18,9 +20,9 @@ class StudentController extends Controller
      */
     public function dashboard()
     {
-        
+
         $user = auth('student')->user();
-        
+
 
     if (!$user) {
         return redirect()->route('login');
@@ -28,7 +30,7 @@ class StudentController extends Controller
           $student = $user->student()->with([
         'user',
         'school',
-       
+
     ])->first();
 
         if (!$student) {
@@ -44,12 +46,12 @@ class StudentController extends Controller
         'enrollment' => null,
         'enrollmentPending' => true,
 
-        
+
         'results' => collect(),
         'notices' => Notice::latest()->take(5)->get(),
         'upcomingExams' => collect(),
 
-       
+
     ]);
 }
 
@@ -125,7 +127,63 @@ $dueFees = $student->fees()
      */
     public function profile()
     {
-        return view('student.profile');
+        $user = auth('student')->user();
+        $student = $user->student()->with([
+        'user',
+        'school'
+        ])->first();
+        $enrollment = Enrollment::with(['academicYear','section.schoolclass'])->where('student_id',$student->id)->latest()->first();
+
+        return view('student.profile',['student'=>$student,'enrollment'=>$enrollment]);
+    }
+
+  public function updateProfilePhoto(Request $request)
+{
+    $user = auth('student')->user();
+
+    $request->validate([
+        'profile_photo' => [
+            'required',
+            'image',
+            'mimes:jpg,jpeg,png,webp',
+            'max:2048',
+        ],
+    ]);
+
+    if ($request->hasFile('profile_photo')) {
+
+        // Delete old photo
+        if ($user->profile_photo) {
+            Storage::disk('public')->delete($user->profile_photo);
+        }
+
+        // Store new photo
+        $path = $request->file('profile_photo')
+            ->store('profile-photos', 'public');
+
+        $user->update([
+            'profile_photo' => $path,
+        ]);
+    }
+
+    return back()->with('success', 'Profile photo updated successfully.');
+}
+
+// update student password
+public function updatePassword(Request $request)
+    {
+        $user = auth('student')->user();
+
+        $request->validate([
+            'current_password' => ['required', 'current_password:student'],
+            'password' => ['required', Password::min(8)->mixedCase()->numbers()->symbols(), 'confirmed'],
+        ]);
+
+        $user->update([
+            'password' => Hash::make($request->password),
+        ]);
+
+        return back()->with('success', 'Password updated successfully.');
     }
 
     /**
