@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->authGuard('admin')
             ->login()
-            ->registration()
+            // ->registration()
 
             ->passwordReset()
             ->profile()
