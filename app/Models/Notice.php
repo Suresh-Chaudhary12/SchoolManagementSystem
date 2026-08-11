@@ -8,7 +8,6 @@ class Notice extends Model
 {
     protected $fillable = [
         'title',
-        'content',
         'posted_by',
         'posted_date',
         'description',

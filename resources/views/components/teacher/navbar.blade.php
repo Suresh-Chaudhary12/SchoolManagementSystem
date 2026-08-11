@@ -66,7 +66,7 @@
             </div>
 
             <!-- User Profile -->
-            <a href="{{ route('teacher.profile') }}"
+            <a href="{{ route('teacher.profile.edit') }}"
                class="flex items-center gap-3 pl-4 border-l border-gray-200 hover:bg-gray-50 rounded-full px-3 py-2 transition-all duration-200 group">
 
                 <div class="text-right hidden md:block">
