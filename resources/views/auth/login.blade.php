@@ -53,6 +53,34 @@
                         class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150">
                         Sign In
                     </button>
+                    <div class="relative my-6">
+    <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-gray-300"></div>
+    </div>
+
+    <div class="relative flex justify-center text-sm">
+        <span class="px-3 bg-white text-gray-500">
+            OR
+        </span>
+    </div>
+</div>
+
+<a href="{{ route('google.login') }}"
+    class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+
+    <svg class="w-5 h-5" viewBox="0 0 24 24">
+        <path fill="#4285F4"
+            d="M21.35 12.27c0-.78-.07-1.53-.22-2.27H12v4.3h5.23a4.47 4.47 0 0 1-1.94 2.93v2.44h3.14c1.84-1.69 2.92-4.18 2.92-7.4z"/>
+        <path fill="#34A853"
+            d="M12 21.96c2.63 0 4.84-.87 6.45-2.35l-3.14-2.44c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.3v2.52A9.74 9.74 0 0 0 12 21.96z"/>
+        <path fill="#FBBC05"
+            d="M6.54 14.06a5.86 5.86 0 0 1 0-3.74V7.8H3.3a9.76 9.76 0 0 0 0 8.78l3.24-2.52z"/>
+        <path fill="#EA4335"
+            d="M12 6.29c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.32 14.63 2.44 12 2.44a9.74 9.74 0 0 0-8.7 5.36l3.24 2.52C7.31 8.01 9.46 6.29 12 6.29z"/>
+    </svg>
+
+    <span>Continue with Google</span>
+</a>
 
                     <p class="text-center text-sm text-gray-600">
                         Don't have an account?

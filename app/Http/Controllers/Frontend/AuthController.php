@@ -10,16 +10,77 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
-  
+
     public function showLoginForm()
     {
         return view('auth.login');
     }
+    public function redirect(){
+        return Socialite::driver('google')->redirect();
+    }
+    /**
+ * Handle Google OAuth callback.
+ */
+public function callback(Request $request)
+{
+    $googleUser = Socialite::driver('google')->user();
 
-   
+    $user = User::where(
+        'email',
+        $googleUser->getEmail()
+    )->first();
+    //student login
+     if ($user->role === 'student') {
+
+        $student = Student::where(
+            'user_id',
+            $user->id
+        )->first();
+
+        if (!$student) {
+            return redirect()
+                ->route('login')
+                ->withErrors([
+                    'email' => 'Student profile not found. Please contact administration.',
+                ]);
+        }
+          if ($student->status === 'inactive') {
+            return redirect()
+                ->route('login')
+                ->withErrors([
+                    'email' => 'Your account is inactive. Please contact administration.',
+                ]);
+        }
+
+        Auth::guard('student')->login($user);
+
+        $request->session()->regenerate();
+
+        return redirect()->route('student.dashboard');
+    }
+    //teacher login
+
+    if ($user->role === 'teacher') {
+
+        Auth::guard('teacher')->login($user);
+
+        $request->session()->regenerate();
+
+        return redirect()->route('teacher.dashboard');
+    }
+    //unknown login
+     return redirect()
+        ->route('login')
+        ->withErrors([
+            'email' => 'Invalid user role. Please contact support.',
+        ]);
+}
+
+
     public function login(Request $request)
     {
         $request->validate([
@@ -29,16 +90,16 @@ class AuthController extends Controller
 
         $remember = $request->boolean('remember');
 
-        
+
 
         Auth::guard('student')->logout();
         Auth::guard('teacher')->logout();
 
-      
+
 
         $user = User::where('email', $request->email)->first();
 
-        
+
 
         if (!$user || !Hash::check($request->password, $user->password)) {
             return back()
@@ -48,7 +109,7 @@ class AuthController extends Controller
                 ->withInput($request->only('email'));
         }
 
-       
+
 
         if (
             $user->role === 'school_admin' ||
@@ -61,13 +122,13 @@ class AuthController extends Controller
                 ->withInput($request->only('email'));
         }
 
-      
+
 
         if ($user->role === 'student') {
 
             $student = Student::where('user_id', $user->id)->first();
 
-            
+
 
             if (!$student) {
                 return back()
@@ -77,7 +138,7 @@ class AuthController extends Controller
                     ->withInput($request->only('email'));
             }
 
-            
+
 
             if ($student->status === 'inactive') {
                 return back()
@@ -87,7 +148,7 @@ class AuthController extends Controller
                     ->withInput($request->only('email'));
             }
 
-            
+
 
             Auth::guard('student')->login($user, $remember);
 
@@ -96,7 +157,7 @@ class AuthController extends Controller
             return redirect()->route('student.dashboard');
         }
 
-       
+
 
         if ($user->role === 'teacher') {
 
@@ -149,7 +210,7 @@ class AuthController extends Controller
             Auth::guard('teacher')->logout();
         }
 
-       
+
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -265,3 +326,4 @@ class AuthController extends Controller
             ]);
     }
 }
+

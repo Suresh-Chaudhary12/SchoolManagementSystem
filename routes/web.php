@@ -5,6 +5,7 @@ use App\Http\Controllers\Frontend\AuthController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\StudentController;
 use App\Http\Controllers\Frontend\TeacherController;
+use App\Http\Controllers\Student\AttendanceController as StudentAttendanceController;
 use App\Http\Controllers\Teacher\AttendanceController;
 use App\Http\Controllers\Teacher\ExamController;
 use App\Http\Controllers\Teacher\ProfileController;
@@ -20,31 +21,28 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/schools', [PageController::class, 'schools'])->name('frontend.schools');
 Route::get('/schools/{id}', [PageController::class, 'schoolDetail'])->name('frontend.school.detail');
 
-Route::get('/admission', [AdmissionController::class, 'showForm'])
-    ->name('register');
+Route::get('/admission', [AdmissionController::class, 'showForm'])->name('register');
 
-Route::post('/admission', [AdmissionController::class, 'submit'])
-    ->name('admission.request.submit');
+Route::post('/admission', [AdmissionController::class, 'submit']) ->name('admission.request.submit');
+//google login
+Route::get('/auth/google', [AuthController::class, 'redirect']) ->name('google.login');
 
-Route::get('/login', [AuthController::class, 'showLoginForm'])
-    ->name('login');
+Route::get('/auth/google/callback', [AuthController::class, 'Callback'])->name('google.callback');
+ 
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/forgot-password', [AuthController::class, 'showForgetPasswordForm'])
-    ->name('password.request');
+Route::get('/forgot-password', [AuthController::class, 'showForgetPasswordForm']) ->name('password.request');
 
 Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])
     ->name('password.email');
 
-Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm'])
-    ->name('password.reset');
+Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm']) ->name('password.reset');
 
-Route::post('/reset-password', [AuthController::class, 'resetPassword'])
-    ->name('password.update');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 
 /*
 |--------------------------------------------------------------------------
@@ -54,14 +52,15 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword'])
 Route::middleware(['auth:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/dashboard', [StudentController::class, 'dashboard'])->name('dashboard');
     Route::get('/profile', [StudentController::class, 'profile'])->name('profile');
-    Route::get('/attendance', [StudentController::class, 'attendance'])->name('attendance');
+
     Route::get('/results', [StudentController::class, 'results'])->name('results');
     Route::get('/fees', [StudentController::class, 'fees'])->name('fees');
     Route::get('/notices', [StudentController::class, 'notices'])->name('notices');
     Route::patch('/profile/photo', [StudentController::class, 'updateProfilePhoto'])->name('profile.photo.update');
     Route::patch('/profile/password', [StudentController::class, 'updatePassword'])->name('password.update');
     Route::get('/timetable', [StudentController::class, 'timetable'])->name('timetable');
-});
+Route::get('/attendance', [StudentAttendanceController::class, 'index']) ->name('attendance');
+    });
 
 /*
 |--------------------------------------------------------------------------

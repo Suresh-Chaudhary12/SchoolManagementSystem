@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Enrollment extends Model
 {
     //
-     protected $fillable = [
+    protected $fillable = [
         'student_id',
         'section_id',
 
@@ -17,7 +17,10 @@ class Enrollment extends Model
         'status',
         'school_id',
     ];
-
+    public function schoolClass()
+    {
+        return $this->belongsTo(SchoolClass::class, 'class_id');
+    }
     public function student()
     {
         return $this->belongsTo(Student::class);
@@ -42,5 +45,4 @@ class Enrollment extends Model
     {
         return $this->belongsTo(School::class);
     }
-    
 }
