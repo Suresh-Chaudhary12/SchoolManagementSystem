@@ -13,7 +13,11 @@ class ExamSubject extends Model
         'full_marks',
         'pass_marks',
         'school_id',
+        'exam_date',
     ];
+    protected $casts = [
+    'exam_date' => 'date',
+];
 
     public function exam()
     {

@@ -10,6 +10,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -26,46 +27,48 @@ class ExamSubjectsRelationManager extends RelationManager
         return $schema
 
 
-       ->components([
-            Select::make('subject_id')
-                ->relationship('subject', 'subject_name')
-                ->searchable()
-                ->preload()
-                ->required(),
+            ->components([
+                Select::make('subject_id')
+                    ->relationship('subject', 'subject_name')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
+                DatePicker::make('exam_date')
+                    ->label('Exam Date')
+                    ->required(),
 
-            Select::make('teacher_id')
-                ->relationship('teacher', 'id')
-                ->getOptionLabelFromRecordUsing(fn ($record) => $record->user->name)
-                ->searchable()
-                ->preload()
-                ->required(),
+                Select::make('teacher_id')
+                    ->relationship('teacher', 'id')
+                    ->getOptionLabelFromRecordUsing(fn($record) => $record->user->name)
+                    ->searchable()
+                    ->preload()
+                    ->required(),
 
-            TextInput::make('full_marks')
-                ->numeric()
-                ->required(),
+                TextInput::make('full_marks')
+                    ->numeric()
+                    ->required(),
 
-            TextInput::make('pass_marks')
-                ->numeric()
-                ->required(),
-        ]);
-
+                TextInput::make('pass_marks')
+                    ->numeric()
+                    ->required(),
+            ]);
     }
 
     public function table(Table $table): Table
     {
         return $table
             ->recordTitleAttribute('subject')
-           ->columns([
-            TextColumn::make('subject.subject_name')
-                ->label('Subject'),
+            ->columns([
+                TextColumn::make('subject.subject_name')
+                    ->label('Subject'),
 
-            TextColumn::make('teacher.user.name')
-                ->label('Teacher'),
+                TextColumn::make('teacher.user.name')
+                    ->label('Teacher'),
 
-            TextColumn::make('full_marks'),
+                TextColumn::make('full_marks'),
 
-            TextColumn::make('pass_marks'),
-        ])
+                TextColumn::make('pass_marks'),
+            ])
             ->filters([
                 //
             ])

@@ -28,7 +28,7 @@ Route::post('/admission', [AdmissionController::class, 'submit']) ->name('admiss
 Route::get('/auth/google', [AuthController::class, 'redirect']) ->name('google.login');
 
 Route::get('/auth/google/callback', [AuthController::class, 'Callback'])->name('google.callback');
- 
+
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 
 Route::post('/login', [AuthController::class, 'login']);
@@ -73,7 +73,7 @@ Route::middleware(['auth:teacher'])->prefix('teacher')->name('teacher.')->group(
     Route::get('/fees', [TeacherController::class, 'fees'])->name('fees.index');
     Route::get('/notices', [TeacherController::class, 'notices'])->name('notices.index');
 
-    Route::get('/results', [ResultController::class, 'index'])->name('results.index');
+      Route::get('/results', [ResultController::class, 'index'])->name('results.index');
     Route::post('/results/{examSubject}', [ResultController::class, 'store'])->name('results.store');
 
     Route::get('/exams', [ExamController::class, 'index'])->name('exams.index');

@@ -16,9 +16,11 @@ return new class extends Migration
              $table->foreignId('school_id')->constrained('schools')->cascadeOnDelete();
             $table->foreignId('exam_id')->constrained('exams')->cascadeOnDelete();
             $table->foreignId('subject_id')->constrained('subjects')->cascadeOnDelete();
+            $table->date('exam_date')->nullable();
             $table->foreignId('teacher_id')->constrained('teachers')->cascadeOnDelete();
             $table->decimal('full_marks', 10, 2);
             $table->decimal('pass_marks', 10, 2);
+
             $table->timestamps();
         });
     }

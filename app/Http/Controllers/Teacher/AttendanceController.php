@@ -15,13 +15,20 @@ class AttendanceController extends Controller
 {
     public function index(Request $request)
     {
-        $teacher = Auth::user()->teacher;
+        $user = Auth::guard('teacher')->user();
 
-        abort_unless($teacher, 403, 'No teacher profile linked to this account.');
-
-        $sections = Section::with('schoolClass')
-            ->whereIn('id', TeacherAssignment::where('teacher_id', $teacher->id)->pluck('section_id')->unique())
+        abort_unless($user, 403, 'No teacher profile linked to this account.');
+        $teacher = $user->teacher;
+        abort_unless($teacher,  403, 'No teacher profile linked to this account.');
+        $assignments = TeacherAssignment::with(['section.schoolClass', 'subject', 'academicYear',])
+            ->where('teacher_id', $teacher->id)
+            ->where('school_id', $teacher->school_id)
             ->get();
+        $sections = $assignments
+            ->pluck('section')
+            ->filter()
+            ->unique('id')
+            ->values();
 
         $selectedSection = null;
         $date = $request->input('date', now()->format('Y-m-d'));
@@ -31,21 +38,30 @@ class AttendanceController extends Controller
             $selectedSection = $sections->firstWhere('id', $request->integer('section_id'));
 
             abort_unless($selectedSection, 403, 'You are not assigned to this section.');
-
-            $students = Enrollment::with('student.user')
+             $academicYearId = $assignments
                 ->where('section_id', $selectedSection->id)
-                ->where('status', 'active')
+                ->pluck('academic_year_id')
+                ->first();
+            $students = Enrollment::with('student.user','section.schoolClass')
+                ->where('section_id', $selectedSection->id)
+                ->where('status', 'active',$academicYearId)
                 ->orderBy('roll_no')
-                ->get()
-                ->map(function ($enrollment) use ($date) {
-                    $existing = StudentAttendance::where('enrollment_id', $enrollment->id)
-                        ->whereDate('date', $date)
-                        ->first();
+                ->get();
+                $attendance = StudentAttendance::whereIn(
+                'enrollment_id',
+                $students->pluck('id')
+            )
+            ->whereDate('date', $date)
+            ->get()
+            ->keyBy('enrollment_id');
 
-                    return (object) [
-                        'enrollment' => $enrollment,
-                        'attendance' => $existing,
-                    ];
+            $students = $students->map(function ($enrollment) use ($attendance) {
+
+                return (object) [
+                    'enrollment' => $enrollment,
+                    'attendance' => $attendance->get($enrollment->id),
+                ];
+
                 });
         }
 
@@ -54,10 +70,14 @@ class AttendanceController extends Controller
 
     public function store(Request $request, Section $section)
     {
-        $teacher = Auth::user()->teacher;
+        $user = Auth::guard('teacher')->user();
+        abort_unless($user, 403);
+        $teacher = $user->teacher;
+        abort_unless($teacher, 403);
 
         $isAssigned = TeacherAssignment::where('teacher_id', $teacher->id)
             ->where('section_id', $section->id)
+            ->where('school_id', $teacher->school_id)
             ->exists();
 
         abort_unless($teacher && $isAssigned, 403);
@@ -69,7 +89,15 @@ class AttendanceController extends Controller
             'attendance.*.status' => ['required', 'in:present,absent,late'],
         ]);
 
-        DB::transaction(function () use ($validated, $teacher) {
+        DB::transaction(function () use ($validated, $teacher,$section) {
+            $enrollmentIds = Enrollment::whereIn('id',
+                collect($validated['attendance'])
+                    ->pluck('enrollment_id')
+            )
+            ->where('section_id', $section->id)
+            ->where('school_id', $teacher->school_id)
+            ->pluck('id')
+            ->toArray();
             foreach ($validated['attendance'] as $row) {
                 StudentAttendance::updateOrCreate(
                     [
