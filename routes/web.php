@@ -52,7 +52,7 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('
 Route::middleware(['auth:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/dashboard', [StudentController::class, 'dashboard'])->name('dashboard');
     Route::get('/profile', [StudentController::class, 'profile'])->name('profile');
-
+    Route::get('/subjects', [StudentController::class, 'subjects'])->name('subjects');
     Route::get('/results', [StudentController::class, 'results'])->name('results');
     Route::get('/fees', [StudentController::class, 'fees'])->name('fees');
     Route::get('/notices', [StudentController::class, 'notices'])->name('notices');
