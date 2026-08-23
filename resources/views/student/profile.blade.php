@@ -1,4 +1,4 @@
-<x-layouts.student title="Profile">
+<x-layouts.student title="Results">
 
 <div class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/30 to-purple-50/20 p-6">
 

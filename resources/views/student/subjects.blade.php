@@ -1,4 +1,4 @@
-<x-frontend-layout>
+<x-layouts.student title="subjects">
     <div class="max-w-6xl mx-auto px-4 py-8">
 
         <div class="mb-6">
@@ -33,8 +33,8 @@
                         </div>
                     </div>
                 @endforeach
-            </div>
+            </div> 
         @endif
 
     </div>
-</x-frontend-layout>
+</x-layouts.student>

@@ -3,77 +3,163 @@
 namespace App\Http\Controllers\Teacher;
 
 use App\Http\Controllers\Controller;
-use App\Models\Enrollment;
+use App\Models\Exam;
 use App\Models\ExamSubject;
 use App\Models\Result;
+use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class ResultController extends Controller
 {
     /**
-     * List all exam-subject assignments for the logged-in teacher,
-     * and (if one is selected) show the mark-entry table for it.
+     * Display results page.
      */
     public function index(Request $request)
     {
-        $teacher = Auth::user()->teacher;
+        $user = Auth::guard('teacher')->user();
 
-        abort_unless($teacher, 403, 'No teacher profile linked to this account.');
+        $teacher = $user->teacher;
 
-        $examSubjects = ExamSubject::with(['exam.section.schoolClass', 'subject'])
-            ->where('teacher_id', $teacher->id)
+        if (!$teacher) {
+            abort(403, 'Teacher profile not found.');
+        }
+
+        $schoolId = $teacher->school_id;
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 1: Get only exams that have subjects assigned to this teacher
+        |--------------------------------------------------------------------------
+        */
+
+        $exams = Exam::query()
+            ->where('school_id', $schoolId)
+            ->whereHas('examSubjects', function ($query) use ($teacher) {
+                $query->where('teacher_id', $teacher->id);
+            })
+            ->with('section.schoolClass')
+            ->orderBy('id', 'desc')
             ->get();
 
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 2: Selected Exam
+        |--------------------------------------------------------------------------
+        */
+
+        $selectedExam = null;
+
+        if ($request->filled('exam_id')) {
+
+            $selectedExam = Exam::query()
+                ->where('id', $request->exam_id)
+                ->where('school_id', $schoolId)
+                ->whereHas('examSubjects', function ($query) use ($teacher) {
+                    $query->where('teacher_id', $teacher->id);
+                })
+                ->firstOrFail();
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 3: Get subjects only for selected exam
+        |--------------------------------------------------------------------------
+        */
+
+        $examSubjects = collect();
+
+        if ($selectedExam) {
+
+            $examSubjects = ExamSubject::query()
+                ->with([
+                    'subject',
+                    'exam.section.schoolClass'
+                ])
+                ->where('exam_id', $selectedExam->id)
+                ->where('school_id', $schoolId)
+                ->where('teacher_id', $teacher->id)
+                ->orderBy('id')
+                ->get();
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 4: Selected Subject
+        |--------------------------------------------------------------------------
+        */
+
         $selectedExamSubject = null;
+
         $students = collect();
 
-        if ($request->filled('exam_subject_id')) {
+        if (
+            $request->filled('exam_id') &&
+            $request->filled('exam_subject_id')
+        ) {
 
-            $selectedExamSubject = ExamSubject::with([
-                'exam.section.schoolClass',
-                'subject'
-            ])
+            $selectedExamSubject = ExamSubject::query()
+                ->with([
+                    'exam.section.schoolClass',
+                    'subject'
+                ])
+                ->where('id', $request->exam_subject_id)
+                ->where('exam_id', $request->exam_id)
+                ->where('school_id', $schoolId)
                 ->where('teacher_id', $teacher->id)
-                ->findOrFail($request->integer('exam_subject_id'));
+                ->firstOrFail();
+
 
             /*
-             * Result entry is allowed only on/after the exam date.
-             */
-            if (
-                $selectedExamSubject->exam_date &&
-                now()->startOfDay()->lt($selectedExamSubject->exam_date)
-            ) {
-                return redirect()
-                    ->route('teacher.exams.index')
-                    ->with(
-                        'error',
-                        'Results can only be entered on or after the exam date.'
-                    );
-            }
+            |--------------------------------------------------------------------------
+            | Get students from selected exam section
+            |--------------------------------------------------------------------------
+            */
 
-            $students = Enrollment::with(['student.user'])
-                ->where('section_id', $selectedExamSubject->exam->section_id)
-                ->where('status', 'active')
+            $students = Enrollment::query()
+                ->with([
+                    'student.user'
+                ])
+                ->where('school_id', $schoolId)
+                ->where(
+                    'section_id',
+                    $selectedExamSubject->exam->section_id
+                )
                 ->orderBy('roll_no')
-                ->get()
-                ->map(function ($enrollment) use ($selectedExamSubject) {
+                ->get();
 
-                    $existing = Result::where('exam_subject_id', $selectedExamSubject->id)
-                        ->where('student_id', $enrollment->student_id)
-                        ->first();
 
-                    return (object) [
-                        'enrollment' => $enrollment,
-                        'result' => $existing,
-                    ];
-                });
+            /*
+            |--------------------------------------------------------------------------
+            | Attach existing result to every student
+            |--------------------------------------------------------------------------
+            */
+
+            foreach ($students as $student) {
+
+                $student->result = Result::query()
+                    ->where(
+                        'exam_subject_id',
+                        $selectedExamSubject->id
+                    )
+                    ->where(
+                        'student_id',
+                        $student->student_id
+                    )
+                    ->first();
+            }
         }
+
 
         return view(
             'teacher.results.index',
             compact(
+                'exams',
+                'selectedExam',
                 'examSubjects',
                 'selectedExamSubject',
                 'students'
@@ -83,38 +169,46 @@ class ResultController extends Controller
 
 
     /**
-     * Save/update marks for every student in the selected exam subject.
+     * Store or update results.
      */
-    public function store(Request $request, ExamSubject $examSubject)
-    {
-        $teacher = Auth::user()->teacher;
+    public function store(
+        Request $request,
+        ExamSubject $examSubject
+    ) {
+        $user = Auth::guard('teacher')->user();
 
-        abort_unless(
-            $teacher && $examSubject->teacher_id === $teacher->id,
-            403
-        );
+        $teacher = $user->teacher;
+
+        if (!$teacher) {
+            abort(403, 'Teacher profile not found.');
+        }
+
 
         /*
-         * Prevent result submission before exam date.
-         */
+        |--------------------------------------------------------------------------
+        | Security check
+        |--------------------------------------------------------------------------
+        */
+
         if (
-            $examSubject->exam_date &&
-            now()->startOfDay()->lt($examSubject->exam_date)
+            $examSubject->school_id != $teacher->school_id ||
+            $examSubject->teacher_id != $teacher->id
         ) {
-            return redirect()
-                ->route('teacher.exams.index')
-                ->with(
-                    'error',
-                    'Results can only be entered on or after the exam date.'
-                );
+            abort(403, 'You are not authorized to enter these results.');
         }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Validate request
+        |--------------------------------------------------------------------------
+        */
 
         $validated = $request->validate([
             'results' => ['required', 'array'],
 
             'results.*.student_id' => [
                 'required',
-                'integer',
                 'exists:students,id'
             ],
 
@@ -138,32 +232,76 @@ class ResultController extends Controller
             ],
         ]);
 
-        DB::transaction(function () use ($validated, $examSubject) {
 
-            foreach ($validated['results'] as $row) {
+        /*
+        |--------------------------------------------------------------------------
+        | Save Results
+        |--------------------------------------------------------------------------
+        */
 
-                if (is_null($row['mark_obtained'] ?? null)) {
-                    continue;
-                }
+        foreach ($validated['results'] as $row) {
 
-                Result::updateOrCreate(
-                    [
-                        'exam_subject_id' => $examSubject->id,
-                        'student_id' => $row['student_id'],
-                    ],
-                    [
-                        'mark_obtained' => $row['mark_obtained'],
-                        'grade' => $row['grade'] ?? null,
-                        'remarks' => $row['remarks'] ?? null,
-                    ]
-                );
+            /*
+            |--------------------------------------------------------------------------
+            | Skip student if mark is empty
+            |--------------------------------------------------------------------------
+            */
+
+            if (
+                !isset($row['mark_obtained']) ||
+                $row['mark_obtained'] === null ||
+                $row['mark_obtained'] === ''
+            ) {
+                continue;
             }
-        });
+
+
+            Result::updateOrCreate(
+
+                /*
+                |--------------------------------------------------------------------------
+                | Find existing result
+                |--------------------------------------------------------------------------
+                */
+
+                [
+                    'exam_subject_id' => $examSubject->id,
+
+                    'student_id' => $row['student_id'],
+                ],
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Create / Update values
+                |--------------------------------------------------------------------------
+                */
+
+                [
+                    'school_id' => $examSubject->school_id,
+
+                    'mark_obtained' => $row['mark_obtained'],
+
+                    'grade' => $row['grade'] ?? null,
+
+                    'remarks' => $row['remarks'] ?? null,
+                ]
+            );
+        }
+
 
         return redirect()
-            ->route('teacher.results.index', [
-                'exam_subject_id' => $examSubject->id
-            ])
-            ->with('success', 'Results saved successfully.');
+            ->route(
+                'teacher.results.index',
+                [
+                    'exam_id' => $examSubject->exam_id,
+
+                    'exam_subject_id' => $examSubject->id,
+                ]
+            )
+            ->with(
+                'success',
+                'Results saved successfully.'
+            );
     }
 }

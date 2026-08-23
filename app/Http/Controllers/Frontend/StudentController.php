@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
 use App\Models\Exam;
+use App\Models\Fee;
 use App\Models\Notice;
 use App\Models\Result;
 use App\Models\StudentAttendance;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Password;
@@ -238,15 +240,19 @@ public function updatePassword(Request $request)
     /**
      * Show the student fees
      */
-    public function fees()
+     public function fees()
     {
-        $student = $this->currentStudent();
+        $student = Auth::user()->student; // Assuming student is related to user
 
-        $fees = $student->fees()->latest('due_date')->paginate(15);
+        $fees = Fee::where('student_id', $student->id)
+            ->orderBy('due_date', 'asc')
+            ->paginate(10);
 
-        $totalFees = $student->fees()->sum('amount');
-        $paidFees = $student->fees()->where('paid_status', 'paid')->sum('amount');
-        $dueFees = $student->fees()->whereIn('paid_status', ['unpaid', 'partial'])->sum('amount');
+        $totalFees = Fee::where('student_id', $student->id)->sum('amount');
+        $paidFees = Fee::where('student_id', $student->id)
+            ->where('paid_status', 'paid')
+            ->sum('amount');
+        $dueFees = $totalFees - $paidFees;
 
         return view('student.fees', compact('fees', 'totalFees', 'paidFees', 'dueFees'));
     }
