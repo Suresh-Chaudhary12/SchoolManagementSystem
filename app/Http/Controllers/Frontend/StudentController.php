@@ -265,7 +265,7 @@ public function updatePassword(Request $request)
         return view('student.notices', compact('notices'));
     }
 
-    /**
+        /**
      * Show the student timetable
      */
     public function timetable()
@@ -278,6 +278,27 @@ public function updatePassword(Request $request)
             ->first();
 
         return view('student.timetable', compact('enrollment'));
+    }
+
+    /**
+     * Show the student's subjects
+     */
+    public function subjects()
+    {
+        $student = $this->currentStudent();
+
+        $enrollment = Enrollment::with(['section.schoolClass.subjects', 'section.schoolClass.classTeacher.user'])
+            ->where('student_id', $student->id)
+            ->latest()
+            ->first();
+
+        $subjects = collect();
+
+        if ($enrollment && $enrollment->section && $enrollment->section->schoolClass) {
+            $subjects = $enrollment->section->schoolClass->subjects;
+        }
+
+        return view('student.subjects', compact('enrollment', 'subjects'));
     }
 }
 

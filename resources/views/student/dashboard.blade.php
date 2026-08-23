@@ -76,7 +76,7 @@
                     <h2 class="text-3xl font-bold mt-1 text-green-600 group-hover:text-green-700 transition">
                         {{ isset($student) ? $student->results->pluck('examSubject.subject.id')->unique()->count() : 0 }}
                     </h2>
-                    <a href="#"
+                                        <a href="{{ route('student.subjects') }}"
                         class="text-sm text-green-600 hover:text-green-700 font-medium inline-block mt-1 group-hover:translate-x-1 transition">
                         View all →
                     </a>
