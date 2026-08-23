@@ -149,24 +149,6 @@
             <span class="flex-1 text-sm font-medium">Exams</span>
         </a>
 
-        <!-- Finance Section -->
-        <div class="px-3 mt-4 mb-3">
-            <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Finance</p>
-        </div>
-
-        <!-- Fees -->
-        <a href="{{ route('teacher.fees.index') }}"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-                  {{ request()->routeIs('teacher.fees.index')
-                      ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white shadow-lg shadow-blue-500/10 border-r-4 border-blue-500'
-                      : 'text-slate-300 hover:bg-slate-700/50 hover:text-white hover:translate-x-1' }}">
-            <svg class="w-5 h-5 transition-transform group-hover:scale-110 {{ request()->routeIs('teacher.fees.index') ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400' }}"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="flex-1 text-sm font-medium">Fees</span>
-        </a>
 
         <!-- Communication Section -->
         <div class="px-3 mt-4 mb-3">

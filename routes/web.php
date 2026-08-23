@@ -77,6 +77,7 @@ Route::middleware(['auth:teacher'])->prefix('teacher')->name('teacher.')->group(
     Route::post('/results/{examSubject}', [ResultController::class, 'store'])->name('results.store');
 
     Route::get('/exams', [ExamController::class, 'index'])->name('exams.index');
+    Route::get('/exams/{exam}', [ExamController::class, 'show']) ->name('exams.show');
 
     Route::get('/subjects', [SubjectController::class, 'index'])->name('subjects.index');
 

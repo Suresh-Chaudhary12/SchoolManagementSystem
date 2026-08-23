@@ -14,11 +14,47 @@ class ExamController extends Controller
 
         abort_unless($teacher, 403, 'No teacher profile linked to this account.');
 
-        $examSubjects = ExamSubject::with(['exam.section.schoolClass', 'subject'])
+       $exams = ExamSubject::with([
+            'exam',
+            'subject',
+            'exam.section.schoolClass',
+        ])
             ->where('teacher_id', $teacher->id)
             ->get()
-            ->sortByDesc(fn ($es) => $es->exam?->start_date);
+            ->groupBy('exam_id');
+        return view('teacher.exams.index', compact('exams'));
+    }
 
-        return view('teacher.exams.index', compact('examSubjects'));
+    public function show($exam)
+    {
+        $teacher = Auth::user()->teacher;
+
+        abort_unless(
+            $teacher,
+            403,
+            'No teacher profile linked to this account.'
+        );
+
+        $examSubjects = ExamSubject::with([
+            'exam',
+            'subject',
+            'exam.section.schoolClass',
+        ])
+            ->where('teacher_id', $teacher->id)
+            ->where('exam_id', $exam)
+            ->get()
+            ->sortBy('exam_date');
+
+        abort_if(
+            $examSubjects->isEmpty(),
+            404
+        );
+
+        $examData = $examSubjects->first()->exam;
+
+        return view(
+            'teacher.exams.show',
+            compact('examSubjects', 'examData')
+        );
     }
 }

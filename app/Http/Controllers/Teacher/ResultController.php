@@ -30,9 +30,28 @@ class ResultController extends Controller
         $students = collect();
 
         if ($request->filled('exam_subject_id')) {
-            $selectedExamSubject = ExamSubject::with(['exam.section.schoolClass', 'subject'])
-                ->where('teacher_id', $teacher->id) // guard: can't view marks for a class you don't teach
+
+            $selectedExamSubject = ExamSubject::with([
+                'exam.section.schoolClass',
+                'subject'
+            ])
+                ->where('teacher_id', $teacher->id)
                 ->findOrFail($request->integer('exam_subject_id'));
+
+            /*
+             * Result entry is allowed only on/after the exam date.
+             */
+            if (
+                $selectedExamSubject->exam_date &&
+                now()->startOfDay()->lt($selectedExamSubject->exam_date)
+            ) {
+                return redirect()
+                    ->route('teacher.exams.index')
+                    ->with(
+                        'error',
+                        'Results can only be entered on or after the exam date.'
+                    );
+            }
 
             $students = Enrollment::with(['student.user'])
                 ->where('section_id', $selectedExamSubject->exam->section_id)
@@ -40,6 +59,7 @@ class ResultController extends Controller
                 ->orderBy('roll_no')
                 ->get()
                 ->map(function ($enrollment) use ($selectedExamSubject) {
+
                     $existing = Result::where('exam_subject_id', $selectedExamSubject->id)
                         ->where('student_id', $enrollment->student_id)
                         ->first();
@@ -51,8 +71,16 @@ class ResultController extends Controller
                 });
         }
 
-        return view('teacher.results.index', compact('examSubjects', 'selectedExamSubject', 'students'));
+        return view(
+            'teacher.results.index',
+            compact(
+                'examSubjects',
+                'selectedExamSubject',
+                'students'
+            )
+        );
     }
+
 
     /**
      * Save/update marks for every student in the selected exam subject.
@@ -61,20 +89,61 @@ class ResultController extends Controller
     {
         $teacher = Auth::user()->teacher;
 
-        abort_unless($teacher && $examSubject->teacher_id === $teacher->id, 403);
+        abort_unless(
+            $teacher && $examSubject->teacher_id === $teacher->id,
+            403
+        );
+
+        /*
+         * Prevent result submission before exam date.
+         */
+        if (
+            $examSubject->exam_date &&
+            now()->startOfDay()->lt($examSubject->exam_date)
+        ) {
+            return redirect()
+                ->route('teacher.exams.index')
+                ->with(
+                    'error',
+                    'Results can only be entered on or after the exam date.'
+                );
+        }
 
         $validated = $request->validate([
             'results' => ['required', 'array'],
-            'results.*.student_id' => ['required', 'integer', 'exists:students,id'],
-            'results.*.mark_obtained' => ['nullable', 'numeric', 'min:0', 'max:' . $examSubject->full_marks],
-            'results.*.grade' => ['nullable', 'string', 'max:5'],
-            'results.*.remarks' => ['nullable', 'string', 'max:255'],
+
+            'results.*.student_id' => [
+                'required',
+                'integer',
+                'exists:students,id'
+            ],
+
+            'results.*.mark_obtained' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                'max:' . $examSubject->full_marks
+            ],
+
+            'results.*.grade' => [
+                'nullable',
+                'string',
+                'max:5'
+            ],
+
+            'results.*.remarks' => [
+                'nullable',
+                'string',
+                'max:255'
+            ],
         ]);
 
         DB::transaction(function () use ($validated, $examSubject) {
+
             foreach ($validated['results'] as $row) {
+
                 if (is_null($row['mark_obtained'] ?? null)) {
-                    continue; // skip students left blank
+                    continue;
                 }
 
                 Result::updateOrCreate(
@@ -92,7 +161,9 @@ class ResultController extends Controller
         });
 
         return redirect()
-            ->route('teacher.results.index', ['exam_subject_id' => $examSubject->id])
+            ->route('teacher.results.index', [
+                'exam_subject_id' => $examSubject->id
+            ])
             ->with('success', 'Results saved successfully.');
     }
 }
