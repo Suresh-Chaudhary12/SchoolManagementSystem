@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 // Home & About
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/feature', [PageController::class, 'feature'])->name('feature');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
 // School Routes
 Route::get('/schools', [PageController::class, 'schools'])->name('frontend.schools');

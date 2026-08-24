@@ -86,4 +86,11 @@ class PageController extends Controller
 
         return view('frontend.school.detail', compact('school'));
     }
+
+    public function feature(){
+        return view('frontend.feature');
+    }
+    public function contact(){
+        return view('frontend.contact');
+    }
 }
