@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Middleware\StudentMiddleware;
@@ -13,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
+        // Trust Render's HTTPS proxy
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'student' => StudentMiddleware::class,
             'teacher' => TeacherMiddleware::class,
