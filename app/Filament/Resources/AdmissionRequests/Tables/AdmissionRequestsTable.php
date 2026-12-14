@@ -23,139 +23,133 @@ class AdmissionRequestsTable
      * Approve one admission request
      */
     private static function approveAdmission($record): array
-    {
-        $plainPassword = null;
+{
+    $plainPassword = null;
 
-        try {
-            DB::transaction(function () use ($record, &$plainPassword) {
+    try {
+        DB::transaction(function () use ($record, &$plainPassword) {
 
-                /*
-                 * 1. Check whether email already exists
-                 */
-                if (User::where('email', $record->email)->exists()) {
-                    throw new \Exception(
-                        'A user account with this email already exists.'
-                    );
-                }
-
-                /*
-                 * 2. Generate temporary password
-                 */
-                $plainPassword = 'STD' . random_int(1000, 9999);
-
-                /*
-                 * 3. Create user account
-                 */
-                $user = User::create([
-                    'name' => $record->name,
-                    'email' => $record->email,
-                    'password' => Hash::make($plainPassword),
-                    'role' => 'student',
-                    'school_id' => $record->school_id,
-                ]);
-
-                /*
-                 * 4. Make sure user was created
-                 */
-                if (!$user) {
-                    throw new \Exception(
-                        'Failed to create user account.'
-                    );
-                }
-
-                /*
-                 * 5. Create student profile
-                 */
-                $student = Student::create([
-                    'user_id' => $user->id,
-                    'school_id' => $record->school_id,
-                    'admission_no' => 'ADM-' . date('Y') . '-' .
-                        str_pad($record->id, 4, '0', STR_PAD_LEFT),
-
-                    'guardian_name' => $record->guardian_name,
-                    'gender' => $record->gender,
-                    'address' => $record->address,
-                    'dob' => $record->dob,
-                    'guardian_contact' => $record->guardian_contact,
-                    'status' => 'active',
-                ]);
-
-                /*
-                 * 6. Make sure student was created
-                 */
-                if (!$student) {
-                    throw new \Exception(
-                        'Failed to create student profile.'
-                    );
-                }
-
-                /*
-                 * 7. Update admission request
-                 */
-                $record->update([
-                    'status' => 'approved',
-                ]);
-            });
-
-            /*
-             * 8. Send email after transaction succeeds
-             */
-            try {
-                Mail::to($record->email)->send(
-                    new AdmissionApprovedMail(
-                        $record->name,
-                        $record->email,
-                        $plainPassword
-                    )
+            // Already approved check
+            if ($record->status === 'approved') {
+                throw new \Exception(
+                    'This admission request is already approved.'
                 );
-            } catch (\Throwable $mailError) {
-
-                Log::error('Admission approval email failed', [
-                    'admission_id' => $record->id,
-                    'email' => $record->email,
-                    'error' => $mailError->getMessage(),
-                ]);
-
-                /*
-                 * Student is already created, so don't mark
-                 * the whole approval as failed just because email failed.
-                 */
             }
 
-            return [
-                'success' => true,
-                'message' =>
-                    'Admission approved successfully. ' .
-                    'Student account created. ' .
-                    'Temporary password: ' . $plainPassword,
-            ];
+            // Check school
+            if (!$record->school_id) {
+                throw new \Exception(
+                    'School ID is missing from this admission request.'
+                );
+            }
 
-        } catch (\Throwable $e) {
+            // Check existing user
+            if (User::where('email', $record->email)->exists()) {
+                throw new \Exception(
+                    'A user with this email already exists.'
+                );
+            }
 
-            Log::error('Admission Approval Failed', [
-                'admission_id' => $record->id,
+            // Generate temporary password
+            $plainPassword = 'STD' . random_int(1000, 9999);
+
+            // Create user
+            $user = User::create([
+                'name' => $record->name,
                 'email' => $record->email,
-                'error' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
+                'password' => Hash::make($plainPassword),
+                'role' => 'student',
+                'school_id' => $record->school_id,
             ]);
 
-            return [
-                'success' => false,
-                'message' => $e->getMessage(),
-            ];
+            // Create student
+            $student = Student::create([
+                'school_id' => $record->school_id,
+                'user_id' => $user->id,
+
+                'admission_no' =>
+                    'ADM-' .
+                    now()->format('Y') .
+                    '-' .
+                    str_pad(
+                        $record->id,
+                        4,
+                        '0',
+                        STR_PAD_LEFT
+                    ),
+
+                'gender' => $record->gender,
+                'dob' => $record->dob,
+                'address' => $record->address,
+                'guardian_name' => $record->guardian_name,
+                'guardian_contact' => $record->guardian_contact,
+                'status' => 'active',
+            ]);
+
+            // Confirm student created
+            if (!$student || !$student->id) {
+                throw new \Exception(
+                    'Failed to create student profile.'
+                );
+            }
+
+            // Update admission request only after successful creation
+            $record->update([
+                'status' => 'approved',
+            ]);
+
+            Log::info('Admission approved successfully', [
+                'admission_id' => $record->id,
+                'user_id' => $user->id,
+                'student_id' => $student->id,
+            ]);
+        });
+
+        // Send email after successful transaction
+        try {
+            Mail::to($record->email)->send(
+                new AdmissionApprovedMail(
+                    $record->name,
+                    $record->email,
+                    $plainPassword
+                )
+            );
+        } catch (\Throwable $mailError) {
+
+            Log::error('Admission email failed', [
+                'email' => $record->email,
+                'error' => $mailError->getMessage(),
+            ]);
         }
+
+        return [
+            'success' => true,
+            'message' =>
+                'Admission approved successfully. Student created successfully. Temporary password: '
+                . $plainPassword,
+        ];
+
+    } catch (\Throwable $e) {
+
+        Log::error('Admission approval failed', [
+            'admission_id' => $record->id ?? null,
+            'error' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+        ]);
+
+        return [
+            'success' => false,
+            'message' => $e->getMessage(),
+        ];
     }
+}
 
     public static function configure(Table $table): Table
     {
         return $table
 
-            /*
-             * =========================
-             * TABLE COLUMNS
-             * =========================
-             */
+
             ->columns([
 
                 TextColumn::make('id')
@@ -255,56 +249,40 @@ class AdmissionRequestsTable
              */
             ->recordActions([
 
-                /*
-                 * APPROVE
-                 */
-                Action::make('approve')
-                    ->label('Approve')
-                    ->icon('heroicon-o-check-circle')
-                    ->color('success')
+              Action::make('approve')
+    ->label('Approve')
+    ->icon('heroicon-o-check-circle')
+    ->color('success')
+    ->visible(
+        fn ($record) => $record->status === 'pending'
+    )
+    ->requiresConfirmation()
+    ->modalHeading('Approve Admission Request')
+    ->modalDescription(
+        'Are you sure you want to approve this admission request?'
+    )
+    ->modalSubmitActionLabel('Yes, Approve')
+    ->action(function ($record) {
 
-                    ->visible(
-                        fn ($record) =>
-                            $record->status === 'pending'
-                    )
+        $result = self::approveAdmission($record);
 
-                    ->requiresConfirmation()
+        if ($result['success']) {
 
-                    ->modalHeading(
-                        'Approve Admission Request'
-                    )
+            Notification::make()
+                ->title('Admission Approved')
+                ->body($result['message'])
+                ->success()
+                ->send();
 
-                    ->modalDescription(
-                        'Are you sure you want to approve this admission request? A student account will be created and login credentials will be sent via email.'
-                    )
+        } else {
 
-                    ->modalSubmitActionLabel(
-                        'Yes, Approve'
-                    )
-
-                    ->action(function ($record) {
-
-                        $result = self::approveAdmission($record);
-
-                        if ($result['success']) {
-
-                            Notification::make()
-                                ->title('Admission Approved ✅')
-                                ->body($result['message'])
-                                ->success()
-                                ->send();
-
-                        } else {
-
-                            Notification::make()
-                                ->title('Approval Failed ❌')
-                                ->body(
-                                    $result['message']
-                                )
-                                ->danger()
-                                ->send();
-                        }
-                    }),
+            Notification::make()
+                ->title('Approval Failed')
+                ->body($result['message'])
+                ->danger()
+                ->send();
+        }
+    }),
 
                 /*
                  * REJECT

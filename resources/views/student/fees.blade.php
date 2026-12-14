@@ -131,83 +131,105 @@
                     </thead>
 
 
-                    <tbody>
+                   <tbody>
 
-                        @foreach ($fees as $fee)
+    @foreach ($fees as $fee)
 
-                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+        <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
 
-                                <td class="py-3 px-3 text-sm font-medium text-gray-800">
-                                    {{ $fee->fee_type }}
-                                </td>
-
-
-                                <td class="py-3 px-3 text-sm text-gray-600">
-                                    Rs. {{ number_format($fee->amount, 2) }}
-                                </td>
+            {{-- Fee Type --}}
+            <td class="py-3 px-3 text-sm font-medium text-gray-800">
+                {{ $fee->fee_type }}
+            </td>
 
 
-                                <td class="py-3 px-3 text-sm text-gray-500">
-                                    {{ optional($fee->due_date)->format('d M Y') }}
-                                </td>
+            {{-- Amount --}}
+            <td class="py-3 px-3 text-sm text-gray-600">
+                Rs. {{ number_format($fee->amount, 2) }}
+            </td>
 
 
-                                <td class="py-3 px-3">
-
-                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full
-                                        {{ $fee->payment_type === 'Khalti'
-                                            ? 'bg-purple-100 text-purple-700'
-                                            : 'bg-gray-100 text-gray-700' }}">
-
-                                        {{ $fee->payment_type ?? 'Not Paid' }}
-
-                                    </span>
-
-                                </td>
+            {{-- Due Date --}}
+            <td class="py-3 px-3 text-sm text-gray-500">
+                {{ optional($fee->due_date)->format('d M Y') }}
+            </td>
 
 
-                                <td class="py-3 px-3">
+            {{-- Payment Type --}}
+            <td class="py-3 px-3">
 
-                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full
-                                        {{ $fee->paid_status === 'paid'
-                                            ? 'bg-green-100 text-green-700'
-                                            : ($fee->paid_status === 'partial'
-                                                ? 'bg-yellow-100 text-yellow-700'
-                                                : 'bg-red-100 text-red-700') }}">
+                @if ($fee->paid_status === 'paid')
 
-                                        {{ ucfirst($fee->paid_status) }}
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full
+                        {{ $fee->payment_type === 'Khalti'
+                            ? 'bg-purple-100 text-purple-700'
+                            : 'bg-green-100 text-green-700' }}">
 
-                                    </span>
+                        {{ ucfirst($fee->payment_type) }}
 
-                                </td>
+                    </span>
+
+                @else
+
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full
+                        bg-gray-100 text-gray-500">
+
+                        Not Paid
+
+                    </span>
+
+                @endif
+
+            </td>
 
 
-                                <td class="py-3 px-3">
+            {{-- Payment Status --}}
+            <td class="py-3 px-3">
 
-                                    @if ($fee->paid_status !== 'paid')
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full
+                    {{ $fee->paid_status === 'paid'
+                        ? 'bg-green-100 text-green-700'
+                        : ($fee->paid_status === 'partial'
+                            ? 'bg-yellow-100 text-yellow-700'
+                            : 'bg-red-100 text-red-700') }}">
 
-                                        <a href="{{ route('student.fees.pay', $fee->id) }}"
-                                           class="inline-flex items-center px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-medium rounded-lg transition duration-200">
+                    {{ ucfirst($fee->paid_status) }}
 
-                                            Pay with Khalti
+                </span>
 
-                                        </a>
+            </td>
 
-                                    @else
 
-                                        <span class="text-xs text-green-600 font-medium">
-                                            Paid ✓
-                                        </span>
+            {{-- Action --}}
+            <td class="py-3 px-3">
 
-                                    @endif
+                @if ($fee->paid_status !== 'paid')
 
-                                </td>
+                    <a href="{{ route('student.fees.pay', $fee->id) }}"
+                       class="inline-flex items-center px-3 py-1.5
+                              bg-purple-600 hover:bg-purple-700
+                              text-white text-xs font-medium
+                              rounded-lg transition duration-200">
 
-                            </tr>
+                        Pay with Khalti
 
-                        @endforeach
+                    </a>
 
-                    </tbody>
+                @else
+
+                    <span class="text-xs text-green-600 font-medium">
+                        Paid ✓
+                    </span>
+
+                @endif
+
+            </td>
+
+        </tr>
+
+    @endforeach
+
+</tbody>
 
                 </table>
 

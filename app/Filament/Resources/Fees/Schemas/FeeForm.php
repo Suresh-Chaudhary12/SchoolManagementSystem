@@ -73,11 +73,12 @@ class FeeForm
                                 Select::make('payment_type')
                                     ->label('Payment Method')
                                     ->options([
+                                        'unpaid' => '❌ Unpaid',
                                         'cash' => '💵 Cash',
                                         'khalti' => '🟣 Khalti',
-                                        'bank' => '🏦 Bank Transfer',
+
                                     ])
-                                    ->default('cash')
+                                    ->default('unpaid')
                                     ->native(false)
                                     ->required(),
                             ]),
