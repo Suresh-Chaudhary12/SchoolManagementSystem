@@ -29,7 +29,7 @@ class SuperAdminPanelProvider extends PanelProvider
             ->authGuard('super_admin')
             ->brandName('Super Admin')
             ->login()
-            // ->registration()
+            ->registration()
             ->passwordReset()
             ->profile()
             ->colors([
